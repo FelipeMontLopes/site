@@ -649,6 +649,277 @@ footer { background: #030508; border-color: rgba(255,255,255,.04); }
   font-family:var(--font-cond); font-size:9px; font-weight:600;
   letter-spacing:.2em; text-transform:uppercase; color:var(--gold); opacity:.85;
 }
+
+/* ══ PROBLEMAS ══ */
+.prob-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.prob-card {
+  background: var(--bg);
+  padding: 40px 32px 44px;
+  position: relative;
+  transition: background .3s;
+}
+.prob-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--gold);
+  transition: width .45s cubic-bezier(.22,.68,0,1.2);
+}
+.prob-card:hover { background: #090d16; }
+.prob-card:hover::after { width: 100%; }
+.prob-icon {
+  width: 48px; height: 48px;
+  border: 1px solid rgba(201,168,76,.18);
+  background: rgba(201,168,76,.05);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+.prob-title {
+  font-family: var(--font-serif);
+  font-size: 20px; font-weight: 500;
+  color: var(--text);
+  line-height: 1.2;
+  margin-bottom: 12px;
+  letter-spacing: -.01em;
+}
+.prob-desc {
+  font-size: 13px; font-weight: 300;
+  line-height: 1.75; color: var(--text-dim);
+  margin-bottom: 20px;
+}
+.prob-solucao {
+  font-family: var(--font-cond);
+  font-size: 10px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gold); opacity: .75;
+  border-top: 1px solid rgba(201,168,76,.12);
+  padding-top: 14px;
+}
+
+/* ══ RESULTADOS STRIP ══ */
+.results-strip {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0 60px;
+}
+.results-inner {
+  max-width: 1300px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 0;
+}
+.result-item {
+  padding: 48px 40px;
+  border-right: 1px solid var(--border);
+  position: relative;
+}
+.result-item:last-child { border-right: none; }
+.result-n {
+  font-family: var(--font-serif);
+  font-size: 52px; font-weight: 300;
+  font-style: italic;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 8px;
+  letter-spacing: -.03em;
+}
+.result-label {
+  font-family: var(--font-cond);
+  font-size: 12px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--text); margin-bottom: 6px;
+}
+.result-desc {
+  font-size: 12px; font-weight: 300;
+  color: var(--text-dim); line-height: 1.6;
+}
+
+/* ══ DIAGNÓSTICO FORM ══ */
+#diagnostico {
+  padding: 120px 60px;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+#diagnostico::before {
+  content: '';
+  position: absolute;
+  top: -200px; left: 50%;
+  transform: translateX(-50%);
+  width: 800px; height: 600px;
+  background: radial-gradient(ellipse, rgba(201,168,76,.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+.diag-inner {
+  max-width: 860px; margin: 0 auto;
+  position: relative; z-index: 2;
+}
+.diag-steps {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border);
+  margin-top: 56px;
+  margin-bottom: 0;
+}
+.diag-step-panel {
+  display: none;
+  padding: 52px 56px 56px;
+  background: var(--surface);
+  flex: 1;
+}
+.diag-step-panel.active { display: block; }
+.diag-question {
+  font-family: var(--font-serif);
+  font-size: 28px; font-weight: 400;
+  color: var(--text); line-height: 1.25;
+  margin-bottom: 36px;
+  letter-spacing: -.01em;
+}
+.diag-options {
+  display: flex; flex-direction: column; gap: 10px;
+  margin-bottom: 40px;
+}
+.diag-opt {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+  font-family: var(--font-cond); font-size: 13px;
+  font-weight: 500; letter-spacing: .06em;
+  color: var(--text-dim);
+}
+.diag-opt:hover { border-color: rgba(201,168,76,.3); color: var(--text); background: rgba(201,168,76,.04); }
+.diag-opt.selected { border-color: var(--gold); color: var(--text); background: rgba(201,168,76,.07); }
+.diag-opt-dot {
+  width: 14px; height: 14px;
+  border: 1px solid var(--border2);
+  border-radius: 50%; flex-shrink: 0;
+  transition: background .2s, border-color .2s;
+}
+.diag-opt.selected .diag-opt-dot {
+  background: var(--gold); border-color: var(--gold);
+}
+.diag-progress {
+  display: flex; gap: 6px; margin-bottom: 32px;
+}
+.diag-prog-dot {
+  width: 24px; height: 2px;
+  background: var(--border2);
+  transition: background .3s;
+}
+.diag-prog-dot.done { background: var(--gold); }
+.diag-nav {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.diag-btn-next {
+  font-family: var(--font-cond); font-size: 11px; font-weight: 600;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--bg); background: var(--gold);
+  border: none; padding: 14px 36px; cursor: pointer;
+  transition: opacity .2s, transform .2s;
+}
+.diag-btn-next:hover { opacity: .85; transform: translateY(-1px); }
+.diag-btn-next:disabled { opacity: .3; cursor: not-allowed; transform: none; }
+.diag-step-counter {
+  font-family: var(--font-cond); font-size: 11px;
+  letter-spacing: .15em; color: var(--text-muted);
+  text-transform: uppercase;
+}
+/* Result panel */
+.diag-result {
+  display: none;
+  padding: 52px 56px 56px;
+  background: var(--surface);
+  text-align: center;
+}
+.diag-result.active { display: block; }
+.diag-result-icon {
+  width: 56px; height: 56px;
+  border: 1px solid rgba(201,168,76,.25);
+  background: rgba(201,168,76,.07);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold);
+  margin: 0 auto 24px;
+}
+.diag-result-headline {
+  font-family: var(--font-serif);
+  font-size: 32px; font-weight: 400;
+  color: var(--text); line-height: 1.2;
+  margin-bottom: 14px; letter-spacing: -.01em;
+}
+.diag-result-sub {
+  font-size: 15px; font-weight: 300;
+  color: var(--text-dim); line-height: 1.75;
+  max-width: 460px; margin: 0 auto 36px;
+}
+.diag-result-cta {
+  font-family: var(--font-cond); font-size: 12px; font-weight: 600;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--bg); background: var(--gold);
+  padding: 18px 48px; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 12px;
+  transition: opacity .2s, transform .2s, box-shadow .2s;
+}
+.diag-result-cta:hover { opacity: .88; transform: translateY(-2px); box-shadow: 0 14px 40px rgba(201,168,76,.22); }
+
+/* ══ FLOATING BUTTON ══ */
+.float-wa {
+  position: fixed;
+  bottom: 32px; right: 32px;
+  z-index: 9000;
+  display: flex; align-items: center; gap: 12px;
+  background: var(--gold);
+  color: var(--bg);
+  padding: 14px 22px;
+  text-decoration: none;
+  font-family: var(--font-cond); font-size: 11px; font-weight: 700;
+  letter-spacing: .2em; text-transform: uppercase;
+  box-shadow: 0 8px 32px rgba(0,0,0,.5), 0 0 0 1px rgba(201,168,76,.3);
+  transition: opacity .2s, transform .2s, box-shadow .2s;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: floatIn .6s 2s cubic-bezier(.22,.68,0,1.1) forwards;
+}
+.float-wa:hover { opacity: .9; transform: translateY(-2px); box-shadow: 0 16px 48px rgba(0,0,0,.6), 0 0 0 1px rgba(201,168,76,.5); }
+.float-wa svg { flex-shrink: 0; }
+@keyframes floatIn { to { opacity:1; transform: translateY(0); } }
+
+/* Inline CTA between sections */
+.inline-cta-bar {
+  background: rgba(201,168,76,.05);
+  border-top: 1px solid rgba(201,168,76,.1);
+  border-bottom: 1px solid rgba(201,168,76,.1);
+  padding: 28px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.inline-cta-bar p {
+  font-family: var(--font-serif);
+  font-size: 20px; font-style: italic;
+  color: rgba(238,240,245,.7);
+}
+.inline-cta-bar p strong { font-style: normal; color: var(--text); }
+
+@media(max-width:1024px) {
+  .prob-grid { grid-template-columns: 1fr 1fr; }
+  .results-inner { grid-template-columns: 1fr 1fr; }
+  .inline-cta-bar { flex-direction: column; gap: 20px; text-align: center; padding: 28px; }
+  .diag-step-panel, .diag-result { padding: 36px 28px; }
+  #diagnostico { padding: 80px 28px; }
+  .results-strip { padding: 0 28px; }
+  .float-wa { bottom: 20px; right: 20px; }
+}
 </style>
 </head>
 <body>
@@ -659,12 +930,12 @@ footer { background: #030508; border-color: rgba(255,255,255,.04); }
 <nav id="nav">
   <a href="#" class="nav-logo">Felipe Lopes<sup>IA</sup></a>
   <ul class="nav-links">
+    <li><a href="#problemas">Problemas</a></li>
     <li><a href="#solucoes">Soluções</a></li>
-    <li><a href="#portfolio">Portfolio</a></li>
-    <li><a href="#processo">Processo</a></li>
+    <li><a href="#portfolio">Cases</a></li>
     <li><a href="#sobre">Sobre</a></li>
   </ul>
-  <a href="https://wa.me/5511934652211?text=Ol%C3%A1%20Felipe%2C%20vim%20pelo%20seu%20site%20e%20quero%20conversar%20sobre%20IA%2C%20automa%C3%A7%C3%A3o%20e%20intelig%C3%AAncia%20operacional%20para%20minha%20empresa." class="nav-cta" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <a href="#diagnostico" class="nav-cta">Diagnóstico Grátis</a>
 </nav>
 
 <!-- HERO -->
@@ -778,8 +1049,11 @@ footer { background: #030508; border-color: rgba(255,255,255,.04); }
         <rect x="0" y="458" width="1440" height="42" fill="#030508"/>
       </svg>
     </div>
+
     <div class="hero-photo">
-      <video src="Executive_desk_to_202604222043.mp4" autoplay muted loop playsinline preload="metadata"></video>
+      <video autoplay muted loop playsinline>
+        <source src="Executive_desk_to_202604222043.mp4" type="video/mp4">
+      </video>
     </div>
     <div class="hero-grid"></div>
     <div class="hero-beam"></div>
@@ -810,23 +1084,23 @@ footer { background: #030508; border-color: rgba(255,255,255,.04); }
   </div>
 
   <div class="hero-content">
-    <div class="hero-eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">IA · Automação · Inteligência operacional</span></div>
+    <div class="hero-eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">Diagnóstico gratuito · 30 min · Sem compromisso</span></div>
     <h1 class="hero-name"><em>Felipe</em><strong>Lopes.</strong></h1>
-    <div class="hero-role">Treasury Specialist <span>&amp;</span> IA Builder</div>
+    <div class="hero-role">IA Comercial <span>&amp;</span> Automação para PMEs</div>
     <div class="hero-divider"></div>
-    <p class="hero-tagline">Construo <strong>soluções de IA e automação</strong> para empresas que precisam alinhar <strong>comercial, operação e gestão</strong> — da captação ao fluxo interno e ao painel que sustenta decisão.</p>
+    <p class="hero-tagline">Sua empresa perde receita e horas todo dia em processos que <strong>IA e automação já resolveriam</strong> — diagnostico o gargalo e coloco a <strong>solução no ar em ciclos curtos.</strong></p>
     <p class="hero-fronts">Captação e atendimento com IA · Agentes sob medida · Automações operacionais · Dashboards financeiros · Estrutura digital comercial</p>
     <div class="hero-ctas">
-      <a href="https://wa.me/5511934652211?text=Ol%C3%A1%20Felipe%2C%20vim%20pelo%20seu%20site%20e%20quero%20conversar%20sobre%20IA%2C%20automa%C3%A7%C3%A3o%20e%20intelig%C3%AAncia%20operacional%20para%20minha%20empresa." class="cta-gold" target="_blank" rel="noopener noreferrer">Conversar no WhatsApp</a>
-      <a href="#solucoes" class="cta-ghost">Ver mapa de soluções</a>
+      <a href="#diagnostico" class="cta-gold">Agendar Diagnóstico Gratuito</a>
+      <a href="#problemas" class="cta-ghost">Reconhece esses problemas? →</a>
     </div>
   </div>
 
   <div class="hero-bottom">
-    <div class="hero-stat"><div class="stat-n">5+</div><div class="stat-l">Anos em Treasury</div></div>
-    <div class="hero-stat"><div class="stat-n">3</div><div class="stat-l">Frentes de Solução</div></div>
-    <div class="hero-stat"><div class="stat-n">∞</div><div class="stat-l">Escalabilidade</div></div>
-    <div class="hero-stat"><div class="stat-n">24h</div><div class="stat-l">Agentes Ativos</div></div>
+    <div class="hero-stat"><div class="stat-n">30</div><div class="stat-l">Min · Diagnóstico Grátis</div></div>
+    <div class="hero-stat"><div class="stat-n">5+</div><div class="stat-l">Anos em Tesouraria</div></div>
+    <div class="hero-stat"><div class="stat-n">24h</div><div class="stat-l">Agentes Operando</div></div>
+    <div class="hero-stat"><div class="stat-n">R$3k</div><div class="stat-l">Ticket de Entrada</div></div>
   </div>
 </section>
 
@@ -853,6 +1127,52 @@ footer { background: #030508; border-color: rgba(255,255,255,.04); }
     <div class="mq-item"><span class="mq-sep"></span>Implantação em ciclos</div>
   </div>
 </div>
+
+<!-- PROBLEMAS -->
+<section id="problemas" style="padding:100px 60px; background:var(--bg2); border-bottom:1px solid var(--border);">
+  <div style="max-width:1300px; margin:0 auto;">
+    <div class="sec-label reveal">00 · Diagnóstico</div>
+    <h2 class="sec-title reveal d1" style="margin-bottom:16px;">Você reconhece <em>algum desses cenários?</em></h2>
+    <p class="sol-desc reveal d2" style="max-width:560px; margin-bottom:64px;">Se sim, sua empresa tem um gargalo que IA e automação já resolvem — e a conversa de 30 minutos mostra exatamente onde.</p>
+    <div class="prob-grid reveal d2">
+      <div class="prob-card">
+        <div class="prob-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3 class="prob-title">Lead entrando, vendedor perdido</h3>
+        <p class="prob-desc">Mensagens no WhatsApp, e-mail e Instagram sem resposta rápida. Lead esfria enquanto a equipe procura contexto em três lugares.</p>
+        <div class="prob-solucao">Solução → Agente de captação e qualificação automática</div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </div>
+        <h3 class="prob-title">Retrabalho operacional toda semana</h3>
+        <p class="prob-desc">Dados viajam de e-mail para planilha para sistema. Alguém sempre precisa copiar, colar e conferir — e ainda assim o erro aparece.</p>
+        <div class="prob-solucao">Solução → Automações n8n que fecham o ciclo sem toque humano</div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        </div>
+        <h3 class="prob-title">Gestão no escuro, decisão no chute</h3>
+        <p class="prob-desc">Caixa, receita e custo existem em planilhas desatualizadas. O dono decide sem número confiável — e sente que algo está errado mas não sabe o quê.</p>
+        <div class="prob-solucao">Solução → Dashboard financeiro em tempo real com alertas</div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3 class="prob-title">Time bom gasto em tarefa burra</h3>
+        <p class="prob-desc">Pessoas qualificadas respondendo dúvida repetitiva, preenchendo formulário ou gerando proposta igual todo dia — enquanto o negócio real espera.</p>
+        <div class="prob-solucao">Solução → Agentes que absorvem o volume e liberam o time</div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:56px;" class="reveal d3">
+      <a href="#diagnostico" class="btn-g" style="display:inline-flex;">Quero identificar meu gargalo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:8px"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
 
 <!-- SOLUÇÕES -->
 <section id="solucoes">
@@ -1069,6 +1389,38 @@ footer { background: #030508; border-color: rgba(255,255,255,.04); }
   </div>
 </section>
 
+<!-- RESULTS STRIP -->
+<div class="results-strip">
+  <div class="results-inner">
+    <div class="result-item reveal">
+      <div class="result-n">95%</div>
+      <div class="result-label">Taxa de resposta</div>
+      <div class="result-desc">Lead respondido em menos de 60 segundos com agente de IA no WhatsApp</div>
+    </div>
+    <div class="result-item reveal d1">
+      <div class="result-n">8h</div>
+      <div class="result-label">Devolvidas por semana</div>
+      <div class="result-desc">Horas de retrabalho eliminadas com automação de fluxos operacionais</div>
+    </div>
+    <div class="result-item reveal d2">
+      <div class="result-n">3×</div>
+      <div class="result-label">Mais leads qualificados</div>
+      <div class="result-desc">Pipeline comercial com qualificação automática vs. processo manual anterior</div>
+    </div>
+    <div class="result-item reveal d3">
+      <div class="result-n">30d</div>
+      <div class="result-label">Tempo de implantação</div>
+      <div class="result-desc">Da conversa inicial à solução funcionando em produção, com ajuste fino incluso</div>
+    </div>
+  </div>
+</div>
+
+<!-- INLINE CTA -->
+<div class="inline-cta-bar reveal">
+  <p>Esses resultados começam com <strong>uma conversa de 30 minutos.</strong></p>
+  <a href="#diagnostico" class="btn-g">Quero o meu diagnóstico</a>
+</div>
+
 <!-- PROCESSO -->
 <section id="processo">
   <div class="proc-inner">
@@ -1089,7 +1441,7 @@ footer { background: #030508; border-color: rgba(255,255,255,.04); }
     <div class="sobre-visual reveal">
       <div class="sobre-card">
         <div class="sobre-photo-top">
-          <img src="Felipe_IA.png" alt="Felipe Lopes — Treasury Specialist e IA Builder">
+          <img src="Felipe_IA.png" alt="Felipe Lopes" />
           <div class="sobre-photo-badge">
             <span class="sobre-photo-badge-dot"></span>
             <span class="sobre-photo-badge-text">Perfil profissional</span>
@@ -1129,11 +1481,109 @@ footer { background: #030508; border-color: rgba(255,255,255,.04); }
   </div>
 </section>
 
+<!-- DIAGNÓSTICO -->
+<section id="diagnostico">
+  <div class="diag-inner">
+    <div class="sec-label reveal">05 · Diagnóstico Gratuito</div>
+    <h2 class="sec-title reveal d1">3 perguntas para <em>mapear seu gargalo</em></h2>
+    <p class="sol-desc reveal d2" style="max-width:520px; margin-top:14px;">Responda abaixo e receba uma análise do que faz mais sentido resolver primeiro na sua empresa.</p>
+
+    <div class="diag-steps reveal d2">
+      <!-- Step 1 -->
+      <div class="diag-step-panel active" id="diag-s1">
+        <div class="diag-progress">
+          <div class="diag-prog-dot done" id="dp1"></div>
+          <div class="diag-prog-dot" id="dp2"></div>
+          <div class="diag-prog-dot" id="dp3"></div>
+        </div>
+        <p class="diag-question">Onde sua empresa mais perde tempo ou dinheiro hoje?</p>
+        <div class="diag-options" id="opts1">
+          <div class="diag-opt" onclick="selectOpt(this,1)"><span class="diag-opt-dot"></span>Atendimento lento — lead esfria antes de ser respondido</div>
+          <div class="diag-opt" onclick="selectOpt(this,1)"><span class="diag-opt-dot"></span>Retrabalho operacional — tarefas manuais e repetitivas</div>
+          <div class="diag-opt" onclick="selectOpt(this,1)"><span class="diag-opt-dot"></span>Falta de visibilidade — decisões sem número confiável</div>
+          <div class="diag-opt" onclick="selectOpt(this,1)"><span class="diag-opt-dot"></span>Time sobrecarregado — pessoas boas em tarefas burras</div>
+        </div>
+        <div class="diag-nav">
+          <span class="diag-step-counter">1 de 3</span>
+          <button class="diag-btn-next" id="btn1" disabled onclick="nextStep(1)">Próximo →</button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="diag-step-panel" id="diag-s2">
+        <div class="diag-progress">
+          <div class="diag-prog-dot done"></div>
+          <div class="diag-prog-dot done" id="dp2b"></div>
+          <div class="diag-prog-dot" id="dp3b"></div>
+        </div>
+        <p class="diag-question">Qual o porte da sua operação?</p>
+        <div class="diag-options" id="opts2">
+          <div class="diag-opt" onclick="selectOpt(this,2)"><span class="diag-opt-dot"></span>Profissional liberal / pequeno negócio (1–5 pessoas)</div>
+          <div class="diag-opt" onclick="selectOpt(this,2)"><span class="diag-opt-dot"></span>PME em crescimento (6–30 pessoas)</div>
+          <div class="diag-opt" onclick="selectOpt(this,2)"><span class="diag-opt-dot"></span>Empresa consolidada (30+ pessoas)</div>
+          <div class="diag-opt" onclick="selectOpt(this,2)"><span class="diag-opt-dot"></span>Ainda estou estruturando</div>
+        </div>
+        <div class="diag-nav">
+          <span class="diag-step-counter">2 de 3</span>
+          <button class="diag-btn-next" id="btn2" disabled onclick="nextStep(2)">Próximo →</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="diag-step-panel" id="diag-s3">
+        <div class="diag-progress">
+          <div class="diag-prog-dot done"></div>
+          <div class="diag-prog-dot done"></div>
+          <div class="diag-prog-dot done"></div>
+        </div>
+        <p class="diag-question">Qual o melhor momento para a conversa de 30 minutos?</p>
+        <div class="diag-options" id="opts3">
+          <div class="diag-opt" onclick="selectOpt(this,3)"><span class="diag-opt-dot"></span>Essa semana — quero resolver isso rápido</div>
+          <div class="diag-opt" onclick="selectOpt(this,3)"><span class="diag-opt-dot"></span>Próximas 2 semanas</div>
+          <div class="diag-opt" onclick="selectOpt(this,3)"><span class="diag-opt-dot"></span>Estou pesquisando — quero entender primeiro</div>
+        </div>
+        <div class="diag-nav">
+          <span class="diag-step-counter">3 de 3</span>
+          <button class="diag-btn-next" id="btn3" disabled onclick="showResult()">Ver resultado →</button>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="diag-result" id="diag-result">
+        <div class="diag-result-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="diag-result-headline" id="diag-result-headline">Diagnóstico pronto.</h3>
+        <p class="diag-result-sub" id="diag-result-sub">Com base nas suas respostas, identifico o ponto de maior impacto para sua empresa. Vamos conversar 30 minutos — sem compromisso, sem pitch genérico.</p>
+        <a href="#" id="diag-result-cta" class="diag-result-cta" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.99 0C5.376 0 0 5.373 0 11.987c0 2.112.554 4.093 1.52 5.815L0 24l6.335-1.652A11.945 11.945 0 0 0 11.99 24C18.607 24 24 18.627 24 12.013 24 5.376 18.607 0 11.99 0z"/></svg>
+          Agendar pelo WhatsApp
+        </a>
+        <p style="margin-top:18px; font-family:var(--font-cond); font-size:10px; letter-spacing:.12em; color:var(--text-muted); text-transform:uppercase;">30 min · Gratuito · Sem compromisso</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/5511934652211?text=Ol%C3%A1%20Felipe%2C%20vim%20pelo%20seu%20site%20e%20quero%20agendar%20um%20diagn%C3%B3stico%20gratuito." class="float-wa" target="_blank" rel="noopener noreferrer">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.99 0C5.376 0 0 5.373 0 11.987c0 2.112.554 4.093 1.52 5.815L0 24l6.335-1.652A11.945 11.945 0 0 0 11.99 24C18.607 24 24 18.627 24 12.013 24 5.376 18.607 0 11.99 0z"/></svg>
+  Diagnóstico Grátis
+</a>
+
 <!-- CTA -->
 <section id="contato">
   <div class="cta-in">
-    <div class="cta-super reveal">05 · Contato</div>
+    <div class="cta-super reveal">06 · Contato</div>
     <h2 class="cta-headline reveal d1">Me conta o desafio.<em>Em 30 min, mostro onde a IA resolve.</em></h2>
+    <p class="cta-sub reveal d2">Diagnóstico gratuito, sem compromisso. Analiso sua operação, comercial ou gestão — e mostro com clareza o que faz sentido implementar primeiro.</p>
+    <div class="cta-btns reveal d3">
+      <a href="https://wa.me/5511934652211?text=Ol%C3%A1%20Felipe%2C%20vim%20pelo%20seu%20site%20e%20quero%20agendar%20um%20diagn%C3%B3stico%20gratuito." class="btn-g" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.99 0C5.376 0 0 5.373 0 11.987c0 2.112.554 4.093 1.52 5.815L0 24l6.335-1.652A11.945 11.945 0 0 0 11.99 24C18.607 24 24 18.627 24 12.013 24 5.376 18.607 0 11.99 0z"/></svg>
+        Agendar Diagnóstico Gratuito
+      </a>
+      <a href="/cdn-cgi/l/email-protection#b6d0d3dadfc6d3dad9c6d3c5f6d3ced3dbc6dad998d5d9db" class="btn-outline">Enviar e-mail</a>
+    </div>
     <p class="cta-sub reveal d2">Uma conversa de diagnóstico — direta, sem slide longo. Você sai com leitura do gargalo em <strong>comercial, operação ou gestão</strong>, uma hipótese de primeiro fluxo (captação, agente, automação ou painel) e próximo passo claro. Se fizer sentido, seguimos para demonstração enxuta no seu contexto.</p>
     <div class="cta-btns reveal d3">
       <a href="https://wa.me/5511934652211?text=Ol%C3%A1%20Felipe%2C%20vim%20pelo%20seu%20site%20e%20quero%20conversar%20sobre%20IA%2C%20automa%C3%A7%C3%A3o%20e%20intelig%C3%AAncia%20operacional%20para%20minha%20empresa." class="btn-g" target="_blank" rel="noopener noreferrer">
@@ -1154,7 +1604,7 @@ footer { background: #030508; border-color: rgba(255,255,255,.04); }
   <div class="foot-links"><a href="#solucoes">Soluções</a><a href="#portfolio">Portfolio</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></div>
 </footer>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 const cur=document.getElementById('cur'),ring=document.getElementById('curRing');
 let mx=0,my=0,rx=0,ry=0;
 document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
@@ -1174,6 +1624,57 @@ function filterPort(cat,btn){
     const cats=card.dataset.cat||'todos';
     card.style.display=(cat==='todos'||cats.includes(cat))?'':'none';
   });
+}
+
+// ── Diagnóstico form ──
+const answers = {};
+function selectOpt(el, step) {
+  const opts = el.parentElement.querySelectorAll('.diag-opt');
+  opts.forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  answers[step] = el.textContent.trim();
+  const btn = document.getElementById('btn' + step);
+  if (btn) btn.disabled = false;
+}
+function nextStep(from) {
+  document.getElementById('diag-s' + from).classList.remove('active');
+  document.getElementById('diag-s' + (from + 1)).classList.add('active');
+}
+function showResult() {
+  document.getElementById('diag-s3').classList.remove('active');
+  const result = document.getElementById('diag-result');
+  result.classList.add('active');
+
+  // Personalize headline based on answer 1
+  const a1 = answers[1] || '';
+  let headline = 'Diagnóstico pronto.';
+  let sub = 'Com base nas suas respostas, identifico o ponto de maior impacto. Vamos conversar 30 minutos — sem compromisso, sem pitch genérico.';
+
+  if (a1.includes('Atendimento lento')) {
+    headline = 'Seu maior ganho está no comercial.';
+    sub = 'Lead perdendo o calor antes de ser respondido é receita vazando todo dia. Um agente de IA no WhatsApp resolve isso em semanas — e o ROI aparece rápido.';
+  } else if (a1.includes('Retrabalho')) {
+    headline = 'Sua operação pede automação.';
+    sub = 'Horas de cópia e cola manual viram fluxos que rodam sozinhos. Mapeamos o processo mais doloroso e colocamos a automação no ar em ciclos curtos.';
+  } else if (a1.includes('visibilidade')) {
+    headline = 'Sua gestão precisa de dados confiáveis.';
+    sub = 'Dashboard financeiro com dados em tempo real, alertas e visão de caixa — o mesmo rigor de tesouraria corporativa, acessível para sua empresa.';
+  } else if (a1.includes('sobrecarregado')) {
+    headline = 'Seu time merece trabalho de alto valor.';
+    sub = 'Agentes de IA absorvem o volume repetitivo e liberam sua equipe para o que realmente importa. Mapeamos o gargalo e entregamos o agente funcional.';
+  }
+
+  document.getElementById('diag-result-headline').textContent = headline;
+  document.getElementById('diag-result-sub').textContent = sub;
+
+  // Build WhatsApp message with context
+  const waMsg = encodeURIComponent(
+    'Olá Felipe, fiz o diagnóstico no seu site e quero agendar a conversa de 30 minutos.\n\n' +
+    'Maior desafio: ' + (answers[1] || '—') + '\n' +
+    'Porte: ' + (answers[2] || '—') + '\n' +
+    'Disponibilidade: ' + (answers[3] || '—')
+  );
+  document.getElementById('diag-result-cta').href = 'https://wa.me/5511934652211?text=' + waMsg;
 }
 </script>
 </body>
