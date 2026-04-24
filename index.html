@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Felipe Lopes — IA, automação e inteligência operacional para empresas: agentes sob medida, automações, dashboards financeiros, captação comercial e estrutura digital. São Paulo, Brasil.">
+<title>Felipe Lopes · IA, automação e inteligência operacional para empresas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #05070A;
+  --bg2: #080C12;
+  --surface: #0B0F18;
+  --surface2: #0F1520;
+  --border: rgba(255,255,255,0.055);
+  --border2: rgba(255,255,255,0.1);
+  --gold: #C9A84C;
+  --gold2: #E8C97A;
+  --gold-dim: rgba(201,168,76,0.1);
+  --text: #EEF0F5;
+  --text-dim: #6E7A90;
+  --text-muted: #2E3848;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Barlow', sans-serif;
+  --font-cond: 'Barlow Condensed', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+/* cursor:none esconde o ponteiro nativo: melhora o “look”, mas prejudica acessibilidade. Opcional: em @media (prefers-reduced-motion: reduce) ou para leitores de tela, defina cursor:auto no body. */
+body { background: var(--bg); color: var(--text); font-family: var(--font-sans); overflow-x: hidden; cursor: none; }
+
+.cur { position:fixed; width:8px; height:8px; background:var(--gold); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:transform .12s; }
+.cur-ring { position:fixed; width:32px; height:32px; border:1px solid rgba(201,168,76,.35); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:width .3s, height .3s, border-color .3s; }
+body::after { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E"); pointer-events:none; z-index:500; }
+
+nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; align-items:center; justify-content:space-between; padding:28px 60px; transition: padding .4s, background .4s, border-color .4s; border-bottom: 1px solid transparent; }
+nav.scrolled { padding:18px 60px; background: rgba(5,7,10,0.92); backdrop-filter: blur(24px); border-color: var(--border); }
+.nav-logo { font-family: var(--font-serif); font-size:22px; font-weight:500; letter-spacing:.06em; color:var(--text); text-decoration:none; }
+.nav-logo sup { font-family: var(--font-cond); font-size:9px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); vertical-align:super; margin-left:3px; }
+.nav-links { display:flex; gap:40px; list-style:none; }
+.nav-links a { font-family:var(--font-cond); font-size:12px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--text-dim); text-decoration:none; transition:color .2s; }
+.nav-links a:hover { color:var(--gold); }
+.nav-cta { font-family:var(--font-cond); font-size:11px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--bg); background:var(--gold); padding:11px 24px; text-decoration:none; transition:opacity .2s, transform .2s; }
+.nav-cta:hover { opacity:.85; transform:translateY(-1px); }
+
+/* ── HERO ── */
+.hero { position:relative; min-height:100vh; display:flex; align-items:flex-end; overflow:hidden; }
+.hero-bg { position:absolute; inset:0; z-index:0; }
+
+/* Hero media: vídeo em tela cheia; img mantém composição editorial à direita */
+.hero-photo {
+  position:absolute;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+}
+.hero-photo img {
+  position:absolute;
+  right:0;
+  bottom:0;
+  height:105%;
+  width:58%;
+  object-fit:cover;
+  object-position:center top;
+  filter: grayscale(20%) contrast(1.08) brightness(0.82);
+  opacity:0;
+  animation: photoReveal 1.4s 0.6s cubic-bezier(.22,.68,0,1) forwards;
+}
+.hero-photo video {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center center;
+  filter: grayscale(20%) contrast(1.08) brightness(0.82);
+  opacity:0;
+  animation: photoReveal 1.4s 0.6s cubic-bezier(.22,.68,0,1) forwards;
+}
+@keyframes photoReveal {
+  from { opacity:0; transform: scale(1.03); }
+  to   { opacity:1; transform: scale(1); }
+}
+
+/* Cinematic grade — left dark for text, right fades into photo, bottom to black */
+.hero-bg::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:
+    /* bottom to black */
+    linear-gradient(to top, rgba(5,7,10,1) 0%, rgba(5,7,10,0.75) 18%, rgba(5,7,10,0.3) 38%, transparent 55%),
+    /* left text zone — solid dark */
+    linear-gradient(to right, rgba(5,7,10,1) 0%, rgba(5,7,10,0.97) 28%, rgba(5,7,10,0.75) 42%, rgba(5,7,10,0.2) 60%, transparent 75%),
+    /* top fade */
+    linear-gradient(to bottom, rgba(5,7,10,0.7) 0%, transparent 20%);
+}
+
+/* Gold tint & right vignette */
+.hero-bg::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:2;
+  background:
+    /* right edge fade to dark */
+    linear-gradient(to left, rgba(5,7,10,0.5) 0%, transparent 30%),
+    /* gold warmth on the photo area */
+    radial-gradient(ellipse 50% 70% at 75% 45%, rgba(201,168,76,0.05) 0%, transparent 70%);
+  pointer-events:none;
+}
+
+.hero-grid { position:absolute; inset:0; z-index:3; background-image: linear-gradient(rgba(201,168,76,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.025) 1px, transparent 1px); background-size:80px 80px; mask-image: radial-gradient(ellipse 50% 70% at 20% 50%, black 0%, transparent 70%); }
+.hero-beam { position:absolute; top:0; right:22%; width:1px; height:100%; z-index:4; background: linear-gradient(180deg, transparent 0%, rgba(201,168,76,0.1) 30%, rgba(201,168,76,0.04) 70%, transparent 100%); }
+.hero-beam::after { content:''; position:absolute; top:0; left:-20px; width:40px; height:100%; background: linear-gradient(180deg, transparent 0%, rgba(201,168,76,0.02) 30%, transparent 100%); }
+.hero-orb { display:none; }
+@keyframes orbPulse { 0%,100%{opacity:.6;transform:scale(1)} 50%{opacity:1;transform:scale(1.1)} }
+
+.hero-panel { position:absolute; top:50%; right:8%; transform:translateY(-50%); width:340px; z-index:10; opacity:0; animation: panelReveal 1.2s 1s cubic-bezier(.22,.68,0,1.1) forwards; }
+@keyframes panelReveal { from{opacity:0;transform:translateY(-46%) translateX(20px)} to{opacity:1;transform:translateY(-50%) translateX(0)} }
+.panel-hd { display:flex; align-items:center; justify-content:space-between; padding:13px 18px; background:rgba(8,12,18,0.96); border:1px solid rgba(201,168,76,0.15); border-bottom:none; backdrop-filter:blur(20px); }
+.panel-title { font-family:var(--font-cond); font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); }
+.panel-live { display:flex; align-items:center; gap:6px; font-family:var(--font-cond); font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-dim); }
+.live-dot { width:5px; height:5px; border-radius:50%; background:#2ECC71; animation:livePulse 1.5s ease-in-out infinite; }
+@keyframes livePulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+.panel-bd { background:rgba(8,12,18,0.96); border:1px solid rgba(201,168,76,0.15); border-top:1px solid rgba(201,168,76,0.08); backdrop-filter:blur(20px); padding:18px; }
+.panel-metrics { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:rgba(201,168,76,0.08); border:1px solid rgba(201,168,76,0.08); margin-bottom:14px; }
+.metric { background:rgba(8,12,18,0.9); padding:13px 15px; }
+.metric-label { font-family:var(--font-cond); font-size:9px; letter-spacing:.15em; text-transform:uppercase; color:var(--text-muted); margin-bottom:5px; }
+.metric-val { font-family:var(--font-cond); font-size:20px; font-weight:600; letter-spacing:-.01em; color:var(--text); line-height:1.15; }
+.metric-val.text-sm { font-size:15px; line-height:1.25; letter-spacing:.04em; text-transform:none; font-weight:500; }
+.metric-val.up { color:#2ECC71; }
+.metric-val.gold { color:var(--gold); }
+.metric-sub { font-family:var(--font-cond); font-size:9px; color:var(--text-muted); margin-top:2px; }
+.mini-chart { height:56px; display:flex; align-items:flex-end; gap:3px; margin-bottom:14px; padding:0 2px; }
+.chart-bar { flex:1; border-radius:1px 1px 0 0; background:rgba(201,168,76,0.1); }
+.chart-bar.hi { background:rgba(201,168,76,0.5); }
+.chart-bar.med { background:rgba(201,168,76,0.28); }
+.panel-agents { display:flex; flex-direction:column; gap:7px; }
+.agent-row { display:flex; align-items:center; justify-content:space-between; padding:9px 12px; background:rgba(201,168,76,0.04); border:1px solid rgba(201,168,76,0.08); }
+.agent-name { font-family:var(--font-cond); font-size:10px; letter-spacing:.06em; color:var(--text-dim); }
+.agent-status { font-family:var(--font-cond); font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:#2ECC71; display:flex; align-items:center; gap:5px; }
+.agent-status::before { content:''; width:4px; height:4px; border-radius:50%; background:#2ECC71; }
+
+.hero-content { position:relative; z-index:10; padding: 0 60px 110px; max-width:680px; }
+.hero-eyebrow { display:flex; align-items:center; gap:16px; margin-bottom:28px; opacity:0; animation:fadeUp .7s .3s forwards; }
+.eyebrow-line { width:40px; height:1px; background:var(--gold); }
+.eyebrow-text { font-family:var(--font-cond); font-size:11px; font-weight:500; letter-spacing:.25em; text-transform:uppercase; color:var(--gold); }
+.hero-name { font-family:var(--font-serif); font-size:clamp(56px, 7vw, 98px); font-weight:300; letter-spacing:-.01em; line-height:.95; color:var(--text); margin-bottom:8px; opacity:0; animation:fadeUp .8s .45s forwards; }
+.hero-name strong { font-weight:600; display:block; }
+.hero-role { font-family:var(--font-cond); font-size:clamp(13px, 1.6vw, 17px); font-weight:400; letter-spacing:.3em; text-transform:uppercase; color:var(--text-dim); margin-bottom:48px; opacity:0; animation:fadeUp .8s .6s forwards; }
+.hero-role span { color:var(--gold); }
+.hero-divider { width:60px; height:1px; background:linear-gradient(90deg, var(--gold), transparent); margin-bottom:32px; opacity:0; animation:fadeUp .6s .7s forwards; }
+.hero-tagline { font-family:var(--font-serif); font-size:clamp(20px, 2.4vw, 29px); font-weight:300; font-style:italic; line-height:1.4; color:rgba(238,240,245,0.65); max-width:520px; margin-bottom:52px; opacity:0; animation:fadeUp .9s .8s forwards; }
+.hero-tagline strong { font-style:normal; font-weight:500; color:var(--text); }
+.hero-fronts {
+  font-family:var(--font-cond); font-size:clamp(10px, 1.15vw, 12px); font-weight:500; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--text-dim); line-height:1.75; max-width:640px; margin-bottom:36px;
+  opacity:0; animation:fadeUp .85s .72s forwards;
+}
+.hero-ctas { display:flex; gap:20px; align-items:center; opacity:0; animation:fadeUp .8s 1s forwards; }
+.cta-gold { font-family:var(--font-cond); font-size:12px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--bg); background:var(--gold); padding:16px 36px; text-decoration:none; transition:opacity .2s, transform .2s, box-shadow .2s; }
+.cta-gold:hover { opacity:.88; transform:translateY(-2px); box-shadow:0 12px 40px rgba(201,168,76,.2); }
+.cta-ghost { font-family:var(--font-cond); font-size:12px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--text-dim); text-decoration:none; border-bottom:1px solid var(--border2); padding-bottom:3px; transition:color .2s, border-color .2s; }
+.cta-ghost:hover { color:var(--gold); border-color:var(--gold); }
+
+.hero-bottom { position:absolute; bottom:0; left:0; right:0; border-top:1px solid rgba(255,255,255,0.08); display:grid; grid-template-columns:repeat(4,1fr); z-index:10; background:rgba(5,7,10,0.6); backdrop-filter:blur(12px); opacity:0; animation:fadeUp .8s 1.3s forwards; }
+.hero-stat { padding:22px 40px; border-right:1px solid var(--border); }
+.hero-stat:last-child { border-right:none; }
+.stat-n { font-family:var(--font-serif); font-size:34px; font-weight:400; color:var(--gold); letter-spacing:-.02em; line-height:1; margin-bottom:3px; }
+.stat-l { font-family:var(--font-cond); font-size:10px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--text-muted); }
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+/* MARQUEE */
+.marquee-wrap { background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:15px 0; overflow:hidden; }
+.marquee-track { display:flex; width:max-content; animation:marquee 35s linear infinite; }
+.mq-item { display:flex; align-items:center; gap:14px; padding:0 36px; font-family:var(--font-cond); font-size:11px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--text-muted); border-right:1px solid var(--border); white-space:nowrap; }
+.mq-sep { width:4px; height:4px; background:var(--gold); border-radius:50%; opacity:.5; flex-shrink:0; }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* SHARED */
+.sec-label { display:flex; align-items:center; gap:14px; font-family:var(--font-cond); font-size:10px; font-weight:600; letter-spacing:.25em; text-transform:uppercase; color:var(--gold); margin-bottom:24px; }
+.sec-label::before { content:''; width:28px; height:1px; background:var(--gold); }
+.sec-title { font-family:var(--font-serif); font-size:clamp(34px, 4.5vw, 58px); font-weight:300; letter-spacing:-.01em; line-height:1.05; color:var(--text); }
+.sec-title em { font-style:italic; color:var(--gold); }
+.sec-title strong { font-weight:600; }
+
+/* SOLUÇÕES */
+#solucoes { padding:120px 60px; max-width:1300px; margin:0 auto; }
+.sol-header { display:grid; grid-template-columns:1.2fr 1fr; gap:80px; align-items:end; margin-bottom:72px; }
+.sol-desc { font-size:15px; line-height:1.8; color:var(--text-dim); font-weight:300; }
+.sol-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); }
+.sol-grid.sol-grid--five { grid-template-columns:repeat(5,1fr); }
+.sol-grid.sol-grid--five .sol-card { padding:42px 20px 46px; }
+.sol-grid.sol-grid--five .sol-name { font-size:clamp(18px,1.65vw,22px); }
+@media (max-width:1199px){
+  .sol-grid.sol-grid--five { grid-template-columns:repeat(2,1fr); }
+}
+.sol-card { background:var(--bg); padding:48px 38px 52px; position:relative; overflow:hidden; transition:background .3s; }
+.sol-card::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--gold); transition:width .4s cubic-bezier(.22,.68,0,1.2); }
+.sol-card:hover { background:var(--surface); }
+.sol-card:hover::after { width:100%; }
+.sol-num { font-family:var(--font-cond); font-size:10px; font-weight:500; letter-spacing:.2em; color:var(--text-muted); margin-bottom:36px; }
+.sol-icon { width:44px; height:44px; color:var(--gold); opacity:.7; margin-bottom:28px; transition:opacity .3s, transform .3s; }
+.sol-card:hover .sol-icon { opacity:1; transform:scale(1.05); }
+.sol-name { font-family:var(--font-serif); font-size:24px; font-weight:500; letter-spacing:-.01em; color:var(--text); margin-bottom:14px; line-height:1.15; }
+.sol-desc-card { font-size:13px; font-weight:300; line-height:1.75; color:var(--text-dim); margin-bottom:28px; }
+.sol-tags { display:flex; flex-wrap:wrap; gap:6px; }
+.stag { font-family:var(--font-cond); font-size:9px; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:var(--gold); border:1px solid rgba(201,168,76,0.2); padding:4px 10px; background:var(--gold-dim); }
+
+/* PORTFOLIO */
+#portfolio { padding:120px 60px; background:var(--surface); position:relative; overflow:hidden; }
+#portfolio::before { content:''; position:absolute; top:-300px; right:-300px; width:700px; height:700px; background:radial-gradient(circle, rgba(201,168,76,0.03) 0%, transparent 70%); pointer-events:none; }
+.port-inner { max-width:1300px; margin:0 auto; }
+.port-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:56px; }
+.port-tabs { display:flex; gap:0; border:1px solid var(--border); margin-bottom:40px; }
+.port-tab { font-family:var(--font-cond); font-size:11px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--text-dim); padding:11px 26px; border:none; background:transparent; cursor:pointer; transition:color .2s, background .2s; border-right:1px solid var(--border); }
+.port-tab:last-child { border-right:none; }
+.port-tab.active { background:var(--gold); color:var(--bg); }
+.port-tab:not(.active):hover { color:var(--gold); }
+.port-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+.port-card { background:var(--bg); border:1px solid var(--border); overflow:hidden; transition:border-color .3s, transform .3s; }
+.port-card:hover { border-color:rgba(201,168,76,0.25); transform:translateY(-4px); }
+.port-card.wide { grid-column:span 2; }
+.port-visual { height:220px; background:var(--surface2); position:relative; overflow:hidden; }
+.port-card.wide .port-visual { height:290px; }
+.port-info { padding:26px 30px; }
+.port-meta { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.port-type { font-family:var(--font-cond); font-size:9px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); }
+.port-badge { font-family:var(--font-cond); font-size:9px; letter-spacing:.12em; text-transform:uppercase; padding:4px 10px; border:1px solid; }
+.port-badge.live { color:#2ECC71; border-color:rgba(46,204,113,.3); background:rgba(46,204,113,.06); }
+.port-badge.dev { color:var(--text-dim); border-color:var(--border2); }
+.port-name { font-family:var(--font-serif); font-size:21px; font-weight:500; color:var(--text); margin-bottom:9px; letter-spacing:-.01em; }
+.port-desc { font-size:13px; font-weight:300; line-height:1.7; color:var(--text-dim); margin-bottom:18px; }
+.port-tags { display:flex; gap:6px; flex-wrap:wrap; }
+
+/* Visual mockups */
+.dash-mockup { position:absolute; inset:0; padding:18px; display:flex; flex-direction:column; gap:10px; }
+.dm-row { display:flex; gap:8px; }
+.dm-kpi { flex:1; background:rgba(201,168,76,0.05); border:1px solid rgba(201,168,76,0.1); padding:11px 13px; }
+.dm-label { font-family:var(--font-cond); font-size:8px; letter-spacing:.15em; text-transform:uppercase; color:var(--text-muted); margin-bottom:4px; }
+.dm-val { font-family:var(--font-cond); font-size:19px; font-weight:600; letter-spacing:-.02em; color:var(--gold); line-height:1; }
+.dm-val.w { color:var(--text); }
+.dm-val.g { color:#2ECC71; }
+.dm-bars { flex:2; background:rgba(201,168,76,0.03); border:1px solid rgba(201,168,76,0.08); padding:10px; display:flex; align-items:flex-end; gap:4px; }
+.dm-bar { flex:1; border-radius:1px 1px 0 0; background:rgba(201,168,76,0.1); }
+.dm-bar.g { background:rgba(201,168,76,0.45); }
+
+.agent-mockup { position:absolute; inset:0; padding:18px 22px; display:flex; flex-direction:column; gap:8px; justify-content:center; }
+.ag-msg { display:flex; gap:9px; align-items:flex-start; }
+.ag-msg.right { flex-direction:row-reverse; }
+.ag-av { width:26px; height:26px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-cond); font-size:8px; font-weight:700; }
+.ag-av.bot { background:rgba(201,168,76,0.12); border:1px solid rgba(201,168,76,0.2); color:var(--gold); }
+.ag-av.user { background:rgba(255,255,255,0.05); border:1px solid var(--border2); color:var(--text-dim); }
+.ag-bub { max-width:78%; padding:8px 12px; border-radius:2px; font-size:10px; line-height:1.5; }
+.ag-bub.bot { background:rgba(201,168,76,0.07); border:1px solid rgba(201,168,76,0.12); color:var(--text-dim); }
+.ag-bub.user { background:rgba(255,255,255,0.04); border:1px solid var(--border); color:rgba(238,240,245,0.6); }
+.ag-typing { display:flex; gap:4px; align-items:center; padding:9px 12px; background:rgba(201,168,76,0.04); border:1px solid rgba(201,168,76,0.1); width:fit-content; }
+.ag-dot { width:4px; height:4px; border-radius:50%; background:var(--gold); opacity:.5; animation:agDot 1.3s ease-in-out infinite; }
+.ag-dot:nth-child(2){animation-delay:.2s} .ag-dot:nth-child(3){animation-delay:.4s}
+@keyframes agDot { 0%,100%{opacity:.2;transform:translateY(0)} 50%{opacity:.8;transform:translateY(-3px)} }
+
+.pipe-mockup { position:absolute; inset:0; padding:20px; display:flex; flex-direction:column; gap:7px; justify-content:center; }
+.pipe-stage { display:flex; align-items:center; gap:10px; padding:9px 13px; background:rgba(201,168,76,0.04); border:1px solid rgba(201,168,76,0.08); border-left:2px solid rgba(201,168,76,0.2); }
+.pipe-stage.active { border-left-color:var(--gold); background:rgba(201,168,76,0.07); }
+.pipe-sname { font-family:var(--font-cond); font-size:10px; letter-spacing:.08em; color:var(--text-dim); flex:1; }
+.pipe-bar { flex:2; height:2px; background:rgba(201,168,76,0.08); border-radius:1px; overflow:hidden; }
+.pipe-fill { height:100%; background:var(--gold); border-radius:1px; }
+.pipe-count { font-family:var(--font-cond); font-size:10px; font-weight:600; color:var(--gold); min-width:72px; text-align:right; letter-spacing:.06em; text-transform:uppercase; }
+
+/* SOBRE */
+#sobre { padding:120px 60px; }
+.sobre-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:100px; align-items:center; }
+.sobre-card { background:var(--surface); border:1px solid var(--border); position:relative; overflow:hidden; }
+.sobre-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, var(--gold), transparent); }
+.sobre-top { padding:36px 36px 28px; border-bottom:1px solid var(--border); display:flex; gap:22px; align-items:flex-start; }
+.sobre-av { width:68px; height:68px; background:linear-gradient(135deg, rgba(201,168,76,0.18) 0%, rgba(201,168,76,0.04) 100%); border:1px solid rgba(201,168,76,0.22); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.sobre-av-t { font-family:var(--font-serif); font-size:24px; font-weight:500; color:var(--gold); }
+.sobre-name { font-family:var(--font-serif); font-size:24px; font-weight:500; color:var(--text); margin-bottom:4px; }
+.sobre-role-tag { font-family:var(--font-cond); font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:2px; }
+.sobre-loc { font-family:var(--font-cond); font-size:10px; letter-spacing:.12em; color:var(--text-muted); }
+.sobre-skills { padding:26px 36px 28px; display:flex; flex-direction:column; gap:13px; }
+.sk-row { display:flex; flex-direction:column; gap:6px; }
+.sk-top { display:flex; justify-content:space-between; }
+.sk-name { font-family:var(--font-cond); font-size:11px; font-weight:500; letter-spacing:.08em; color:var(--text-dim); }
+.sk-pct { font-family:var(--font-cond); font-size:10px; color:var(--gold); }
+.sk-bar { height:1px; background:var(--border2); }
+.sk-fill { height:100%; background:linear-gradient(90deg, var(--gold), rgba(201,168,76,0.3)); }
+.sobre-badges { padding:18px 36px; border-top:1px solid var(--border); display:flex; gap:7px; flex-wrap:wrap; }
+.sbadge { font-family:var(--font-cond); font-size:9px; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:var(--text-muted); border:1px solid var(--border); padding:4px 11px; }
+.sobre-float { position:absolute; right:-20px; bottom:-16px; background:var(--surface2); border:1px solid rgba(201,168,76,0.18); padding:14px 18px; display:flex; gap:13px; align-items:center; box-shadow:0 16px 60px rgba(0,0,0,.5); }
+.sf-icon { color:var(--gold); flex-shrink:0; }
+.sf-label { font-family:var(--font-cond); font-size:9px; letter-spacing:.15em; text-transform:uppercase; color:var(--text-muted); margin-bottom:3px; }
+.sf-val { font-family:var(--font-cond); font-size:13px; font-weight:600; color:var(--text); }
+.sobre-headline { font-family:var(--font-serif); font-size:clamp(26px,3.5vw,44px); font-weight:300; line-height:1.15; color:var(--text); margin-bottom:24px; margin-top:8px; }
+.sobre-headline em { font-style:italic; color:var(--gold); }
+.sobre-body { font-size:15px; font-weight:300; line-height:1.85; color:var(--text-dim); margin-bottom:16px; }
+.sobre-body strong { color:var(--text); font-weight:500; }
+.sobre-diffs { display:flex; flex-direction:column; gap:1px; margin-top:32px; background:var(--border); border:1px solid var(--border); }
+.diff { background:var(--bg); padding:18px 22px; display:flex; gap:16px; align-items:flex-start; transition:background .2s; }
+.diff:hover { background:var(--surface); }
+.diff-icon { color:var(--gold); flex-shrink:0; margin-top:1px; opacity:.8; }
+.diff-title { font-family:var(--font-cond); font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--text); margin-bottom:4px; }
+.diff-desc { font-size:13px; font-weight:300; line-height:1.6; color:var(--text-dim); }
+
+/* PROCESSO */
+#processo { padding:120px 60px; background:var(--surface); }
+.proc-inner { max-width:1200px; margin:0 auto; }
+.proc-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border:1px solid var(--border); margin-top:60px; }
+.proc-step { background:var(--surface); padding:42px 34px; position:relative; transition:background .2s; }
+.proc-step:hover { background:var(--bg2); }
+.proc-n { font-family:var(--font-serif); font-size:50px; font-weight:300; color:var(--text-muted); line-height:1; margin-bottom:24px; transition:color .3s; }
+.proc-step:hover .proc-n { color:var(--gold); }
+.proc-title { font-family:var(--font-cond); font-size:14px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--text); margin-bottom:10px; }
+.proc-desc { font-size:13px; font-weight:300; line-height:1.7; color:var(--text-dim); }
+
+/* CTA */
+#contato { padding:140px 60px; text-align:center; position:relative; overflow:hidden; }
+#contato::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 60% 50% at 50% 50%, rgba(201,168,76,0.05) 0%, transparent 70%); }
+#contato::after { content:''; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:600px; height:600px; border:1px solid rgba(201,168,76,0.04); border-radius:50%; pointer-events:none; }
+.cta-in { position:relative; z-index:2; max-width:800px; margin:0 auto; }
+.cta-super { font-family:var(--font-cond); font-size:11px; font-weight:600; letter-spacing:.25em; text-transform:uppercase; color:var(--gold); margin-bottom:24px; display:flex; align-items:center; justify-content:center; gap:14px; }
+.cta-super::before,.cta-super::after { content:''; width:32px; height:1px; background:var(--gold); }
+.cta-headline { font-family:var(--font-serif); font-size:clamp(42px,6vw,78px); font-weight:300; letter-spacing:-.02em; line-height:1; color:var(--text); margin-bottom:20px; }
+.cta-headline em { font-style:italic; color:var(--gold); display:block; }
+.cta-sub { font-size:15px; font-weight:300; color:var(--text-dim); line-height:1.7; max-width:480px; margin:0 auto 48px; }
+.cta-btns { display:flex; gap:20px; justify-content:center; align-items:center; }
+.btn-g { font-family:var(--font-cond); font-size:12px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--bg); background:var(--gold); padding:17px 42px; text-decoration:none; display:inline-flex; align-items:center; gap:12px; transition:opacity .2s, transform .2s, box-shadow .2s; }
+.btn-g:hover { opacity:.88; transform:translateY(-2px); box-shadow:0 16px 48px rgba(201,168,76,.2); }
+.btn-outline { font-family:var(--font-cond); font-size:12px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--text-dim); text-decoration:none; border:1px solid var(--border2); padding:16px 34px; transition:color .2s, border-color .2s; }
+.btn-outline:hover { color:var(--gold); border-color:rgba(201,168,76,.4); }
+.cta-contacts { display:flex; justify-content:center; gap:56px; margin-top:72px; padding-top:44px; border-top:1px solid var(--border); }
+.cc { text-align:center; }
+.cc-l { font-family:var(--font-cond); font-size:9px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px; }
+.cc-v { font-family:var(--font-serif); font-size:17px; color:var(--text); }
+.cc-v a { color:var(--text); text-decoration:none; transition:color .2s; }
+.cc-v a:hover { color:var(--gold); }
+
+footer { background:var(--surface); border-top:1px solid var(--border); padding:26px 60px; display:flex; align-items:center; justify-content:space-between; }
+.foot-copy { font-family:var(--font-cond); font-size:10px; letter-spacing:.1em; color:var(--text-muted); }
+.foot-copy span { color:var(--gold); }
+.foot-links { display:flex; gap:28px; }
+.foot-links a { font-family:var(--font-cond); font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:var(--text-muted); text-decoration:none; transition:color .2s; }
+.foot-links a:hover { color:var(--gold); }
+
+.reveal { opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity:1; transform:none; }
+.d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s} .d4{transition-delay:.4s}
+
+@media(max-width:1024px){
+  nav{padding:20px 28px;} nav.scrolled{padding:16px 28px;}
+  .hero-panel{display:none;}
+  .hero-content{padding:0 28px 120px;}
+  .hero-bottom{grid-template-columns:1fr 1fr;}
+  #solucoes,#portfolio,#sobre,#processo,#contato{padding:80px 28px;}
+  .sol-grid,.sol-grid.sol-grid--five,.port-grid{grid-template-columns:1fr;}
+  .port-card.wide{grid-column:span 1;}
+  .sobre-inner{grid-template-columns:1fr;gap:60px;}
+  .proc-steps{grid-template-columns:1fr 1fr;}
+  .sol-header{grid-template-columns:1fr;gap:20px;}
+  footer{padding:24px 28px;flex-direction:column;gap:16px;}
+}
+
+/* ══════════════════════════════════════════════
+   REPAGINADA v2 — Dark Editorial Finance
+   Manhattan Night · Serif Drama · Data Precision
+══════════════════════════════════════════════ */
+
+/* Paleta refinada */
+:root {
+  --gold:       #BF9020;
+  --gold2:      #E2C050;
+  --gold-dim:   rgba(191,144,32,0.1);
+  --gold-glow:  rgba(191,144,32,0.12);
+  --text-dim:   #7888A2;
+  --text-muted: #2C3848;
+  --live-color: #00C870;
+  --bg-card:    #070B12;
+  --bg-card2:   #06090F;
+  --border:     rgba(255,255,255,0.05);
+  --border2:    rgba(255,255,255,0.09);
+}
+
+/* ── Nav ── */
+nav.scrolled { background: rgba(3,5,8,0.97); }
+
+/* ── Hero Typography — Editorial Scale ── */
+.hero-name {
+  font-size: clamp(78px, 10.5vw, 148px);
+  line-height: .88;
+  letter-spacing: -.025em;
+  margin-bottom: 24px;
+}
+.hero-name em {
+  display: block;
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(238,240,245,.72);
+  letter-spacing: -.015em;
+}
+.hero-name strong {
+  display: block;
+  font-weight: 600;
+  color: var(--gold2);
+  letter-spacing: -.035em;
+  line-height: .9;
+}
+.hero-role {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: clamp(10px, 1.1vw, 13px);
+  letter-spacing: .38em;
+  margin-bottom: 52px;
+}
+.hero-role::before {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+.hero-role span { color: var(--gold); }
+.hero-divider { display: none; }
+.hero-tagline {
+  font-size: clamp(18px, 2vw, 25px);
+  line-height: 1.48;
+  font-style: italic;
+  max-width: 510px;
+  margin-bottom: 56px;
+  color: rgba(238,240,245,.58);
+}
+.hero-tagline strong { font-style: normal; color: rgba(238,240,245,.88); }
+.hero-stat { padding: 22px 36px; }
+.stat-n { font-size: 36px; font-style: italic; }
+
+/* ── Marquee ── */
+.marquee-wrap { background: #030508; border-color: rgba(255,255,255,.035); }
+.mq-item { color: #3A4454; letter-spacing: .24em; font-size: 10px; }
+.mq-sep { opacity: .28; }
+
+/* ── Shared Section Label & Title ── */
+.sec-label { font-size: 9px; letter-spacing: .32em; margin-bottom: 22px; }
+.sec-title { font-size: clamp(36px, 5vw, 64px); }
+
+/* ══ SOLUÇÕES — Cards com número decorativo ══ */
+#solucoes { max-width: 1340px; padding: 130px 60px; }
+.sol-header { margin-bottom: 88px; }
+.sol-grid {
+  border: none;
+  background: transparent;
+  gap: 2px;
+}
+.sol-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: none;
+  padding: 52px 40px 56px;
+  position: relative;
+  overflow: hidden;
+  transition: background .35s, transform .25s;
+}
+.sol-card::before {
+  content: attr(data-num);
+  position: absolute;
+  right: -8px;
+  top: 10px;
+  font-family: var(--font-serif);
+  font-size: 130px;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(191,144,32,.055);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  transition: color .35s;
+}
+.sol-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--gold);
+  transition: width .45s cubic-bezier(.22,.68,0,1.2);
+}
+.sol-card:hover { background: #090D16; transform: translateY(-2px); }
+.sol-card:hover::before { color: rgba(191,144,32,.11); }
+.sol-card:hover::after { width: 100%; }
+.sol-grid { border-top: 1px solid var(--border); }
+.sol-name { font-size: 25px; font-weight: 400; line-height: 1.1; }
+.sol-icon { opacity: .55; transition: opacity .3s, transform .35s; }
+.sol-card:hover .sol-icon { opacity: 1; transform: scale(1.06) translateY(-2px); }
+
+/* Ajuste numérico para 5 colunas (cards mais estreitos) */
+.sol-grid--five .sol-card::before { font-size: 86px; right: -4px; top: 12px; }
+.sol-grid--five .sol-card { border-left: 1px solid var(--border); padding: 44px 22px 50px; }
+
+/* ══ PORTFOLIO ══ */
+.port-card { background: var(--bg-card); }
+.port-card:hover { border-color: rgba(191,144,32,.28); }
+
+/* ══ PROCESSO — Números gigantes itálicos ══ */
+#processo { padding: 130px 60px; background: var(--bg-card2); }
+.proc-steps {
+  background: transparent;
+  border: none;
+  gap: 2px;
+  margin-top: 88px;
+}
+.proc-step {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 44px 36px 52px;
+  position: relative;
+  overflow: hidden;
+  transition: background .3s;
+}
+.proc-step::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  transition: width .5s cubic-bezier(.22,.68,0,1.2);
+}
+.proc-step:hover { background: #08101C; }
+.proc-step:hover::after { width: 100%; }
+.proc-n {
+  font-family: var(--font-serif);
+  font-size: 96px;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(191,144,32,.09);
+  line-height: 1;
+  margin-bottom: 18px;
+  transition: color .4s;
+  letter-spacing: -.03em;
+}
+.proc-step:hover .proc-n { color: rgba(191,144,32,.20); }
+.proc-title {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 500;
+  color: var(--text);
+  letter-spacing: -.01em;
+  text-transform: none;
+  margin-bottom: 12px;
+}
+.proc-desc { font-size: 13.5px; line-height: 1.78; color: var(--text-dim); }
+
+/* ══ SOBRE — Layout editorial ══ */
+#sobre { padding: 130px 60px; }
+.sobre-inner { gap: 80px; align-items: start; }
+.sobre-card {
+  border: 1px solid var(--border);
+  position: sticky;
+  top: 100px;
+}
+.sobre-card::before {
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), rgba(191,144,32,0.15), transparent);
+}
+.sobre-top { gap: 0; flex-direction: column; padding: 28px 32px 24px; }
+.sobre-name { font-size: 22px; margin-bottom: 4px; }
+.sobre-skills { padding: 22px 32px 24px; gap: 14px; }
+.sk-name { font-size: 10.5px; letter-spacing: .1em; }
+.sk-bar { height: 1px; }
+.sobre-badges { padding: 16px 32px; gap: 6px; }
+.sobre-diffs {
+  background: transparent;
+  border: none;
+  gap: 1px;
+  margin-top: 36px;
+}
+.diff {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 20px 24px;
+  gap: 18px;
+}
+.diff:hover { background: #090D16; }
+.diff-title { font-size: 11.5px; letter-spacing: .12em; }
+.sobre-headline {
+  font-size: clamp(28px, 3.8vw, 48px);
+  line-height: 1.1;
+  margin-bottom: 28px;
+}
+.sobre-body { font-size: 15px; line-height: 1.88; color: var(--text-dim); }
+
+/* ══ CTA — Mais drama ══ */
+#contato { padding: 170px 60px; }
+.cta-headline {
+  font-size: clamp(52px, 7.5vw, 96px);
+  letter-spacing: -.025em;
+  line-height: .93;
+  margin-bottom: 22px;
+}
+.cta-headline em { display: block; }
+.cta-sub { font-size: 15px; line-height: 1.75; margin-bottom: 52px; }
+.btn-g { padding: 18px 52px; letter-spacing: .24em; font-size: 11.5px; }
+.btn-outline { padding: 17px 38px; }
+.cc-v { font-size: 16px; }
+.cta-contacts { gap: 48px; padding-top: 48px; margin-top: 80px; }
+
+/* ══ Footer ══ */
+footer { background: #030508; border-color: rgba(255,255,255,.04); }
+
+/* ── HERO MANHATTAN NIGHT ── */
+.hero-city {
+  position:absolute; inset:0; z-index:0;
+  background: linear-gradient(180deg,
+    #010208 0%, #020510 16%, #030A18 34%,
+    #07091C 52%, #0E0D14 66%, #160F08 78%,
+    #110C06 88%, #080603 100%
+  );
+}
+.city-stars { position:absolute; top:0; left:0; width:100%; height:58%; z-index:1; pointer-events:none; }
+.city-skyline { position:absolute; bottom:0; left:0; width:100%; height:88%; z-index:1; }
+
+/* ── SOBRE PHOTO ── */
+.sobre-photo-top {
+  position:relative; overflow:hidden; height:300px;
+  border-bottom:1px solid var(--border);
+}
+.sobre-photo-top img {
+  width:100%; height:100%; object-fit:cover;
+  object-position:center 28%; display:block;
+  filter:grayscale(20%) contrast(1.06) brightness(0.82);
+}
+.sobre-photo-top::before {
+  content:''; position:absolute; inset:0; z-index:1;
+  background:linear-gradient(180deg, rgba(11,15,24,0.35) 0%, transparent 28%);
+}
+.sobre-photo-top::after {
+  content:''; position:absolute; inset:0; z-index:1;
+  background:linear-gradient(to top, rgba(11,15,24,1) 0%, rgba(11,15,24,0.6) 22%, rgba(11,15,24,0.1) 52%, transparent 70%);
+}
+.sobre-photo-badge {
+  position:absolute; bottom:0; left:0; right:0;
+  padding:18px 26px; z-index:2;
+  display:flex; align-items:center; gap:8px;
+}
+.sobre-photo-badge-dot { width:5px; height:5px; border-radius:50%; background:var(--gold); flex-shrink:0; }
+.sobre-photo-badge-text {
+  font-family:var(--font-cond); font-size:9px; font-weight:600;
+  letter-spacing:.2em; text-transform:uppercase; color:var(--gold); opacity:.85;
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">Felipe Lopes<sup>IA</sup></a>
+  <ul class="nav-links">
+    <li><a href="#solucoes">Soluções</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#processo">Processo</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+  </ul>
+  <a href="https://wa.me/5511934652211?text=Ol%C3%A1%20Felipe%2C%20vim%20pelo%20seu%20site%20e%20quero%20conversar%20sobre%20IA%2C%20automa%C3%A7%C3%A3o%20e%20intelig%C3%AAncia%20operacional%20para%20minha%20empresa." class="nav-cta" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-city">
+      <!-- Stars -->
+      <svg class="city-stars" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <g fill="white">
+          <circle cx="32" cy="18" r="0.8" opacity="0.55"/><circle cx="87" cy="42" r="1.0" opacity="0.75"/><circle cx="156" cy="11" r="0.7" opacity="0.5"/><circle cx="203" cy="58" r="0.9" opacity="0.65"/><circle cx="278" cy="25" r="1.1" opacity="0.8"/><circle cx="341" cy="67" r="0.8" opacity="0.55"/><circle cx="412" cy="14" r="0.7" opacity="0.5"/><circle cx="467" cy="48" r="1.0" opacity="0.7"/><circle cx="534" cy="30" r="0.8" opacity="0.6"/><circle cx="589" cy="72" r="0.9" opacity="0.55"/><circle cx="645" cy="19" r="1.1" opacity="0.8"/><circle cx="712" cy="55" r="0.7" opacity="0.5"/><circle cx="778" cy="28" r="0.9" opacity="0.65"/><circle cx="834" cy="81" r="0.8" opacity="0.55"/><circle cx="893" cy="22" r="1.0" opacity="0.7"/><circle cx="952" cy="62" r="0.8" opacity="0.6"/><circle cx="1018" cy="35" r="0.7" opacity="0.5"/><circle cx="1078" cy="74" r="1.0" opacity="0.7"/><circle cx="1134" cy="16" r="0.9" opacity="0.65"/><circle cx="1192" cy="50" r="0.8" opacity="0.55"/><circle cx="1256" cy="30" r="1.1" opacity="0.8"/><circle cx="1312" cy="68" r="0.7" opacity="0.5"/><circle cx="1374" cy="22" r="0.9" opacity="0.65"/><circle cx="1420" cy="45" r="0.8" opacity="0.6"/>
+        </g>
+        <g fill="#C8D8FF">
+          <circle cx="58" cy="52" r="0.7" opacity="0.7"/><circle cx="128" cy="30" r="0.9" opacity="0.8"/><circle cx="195" cy="79" r="0.6" opacity="0.6"/><circle cx="255" cy="44" r="0.8" opacity="0.75"/><circle cx="320" cy="15" r="0.7" opacity="0.65"/><circle cx="388" cy="65" r="0.9" opacity="0.8"/><circle cx="448" cy="38" r="0.6" opacity="0.6"/><circle cx="510" cy="82" r="0.8" opacity="0.7"/><circle cx="572" cy="55" r="0.7" opacity="0.65"/><circle cx="628" cy="92" r="0.6" opacity="0.6"/><circle cx="688" cy="40" r="0.9" opacity="0.8"/><circle cx="748" cy="70" r="0.7" opacity="0.65"/><circle cx="808" cy="48" r="0.6" opacity="0.6"/><circle cx="868" cy="85" r="0.8" opacity="0.7"/><circle cx="928" cy="38" r="0.7" opacity="0.65"/><circle cx="988" cy="60" r="0.9" opacity="0.8"/><circle cx="1048" cy="22" r="0.6" opacity="0.6"/><circle cx="1108" cy="55" r="0.8" opacity="0.7"/><circle cx="1168" cy="40" r="0.7" opacity="0.65"/><circle cx="1228" cy="78" r="0.6" opacity="0.6"/><circle cx="1288" cy="48" r="0.9" opacity="0.8"/><circle cx="1348" cy="25" r="0.7" opacity="0.65"/><circle cx="1408" cy="65" r="0.6" opacity="0.6"/>
+        </g>
+      </svg>
+      <!-- Manhattan Skyline -->
+      <svg class="city-skyline" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="hglow" cx="58%" cy="100%" r="78%">
+            <stop offset="0%" stop-color="#C87832" stop-opacity="0.26"/>
+            <stop offset="38%" stop-color="#A05A20" stop-opacity="0.09"/>
+            <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+          </radialGradient>
+          <!-- Window pattern A -->
+          <pattern id="wa" x="0" y="0" width="36" height="32" patternUnits="userSpaceOnUse">
+            <rect x="1" y="1" width="4" height="3" fill="#FFC864" opacity="0.68"/><rect x="7" y="1" width="4" height="3" fill="#FFC864" opacity="0"/><rect x="13" y="1" width="4" height="3" fill="#FFC864" opacity="0.52"/><rect x="19" y="1" width="4" height="3" fill="#FFC864" opacity="0"/><rect x="25" y="1" width="4" height="3" fill="#FFC864" opacity="0.6"/><rect x="31" y="1" width="4" height="3" fill="#FFC864" opacity="0"/>
+            <rect x="1" y="6" width="4" height="3" fill="#FFC864" opacity="0"/><rect x="7" y="6" width="4" height="3" fill="#FFC864" opacity="0.55"/><rect x="13" y="6" width="4" height="3" fill="#FFC864" opacity="0"/><rect x="19" y="6" width="4" height="3" fill="#FFC864" opacity="0.42"/><rect x="25" y="6" width="4" height="3" fill="#FFC864" opacity="0"/><rect x="31" y="6" width="4" height="3" fill="#FFC864" opacity="0.58"/>
+            <rect x="1" y="11" width="4" height="3" fill="#FFC864" opacity="0.45"/><rect x="7" y="11" width="4" height="3" fill="#FFC864" opacity="0"/><rect x="13" y="11" width="4" height="3" fill="#FFC864" opacity="0.65"/><rect x="19" y="11" width="4" height="3" fill="#FFC864" opacity="0.28"/><rect x="25" y="11" width="4" height="3" fill="#FFC864" opacity="0"/><rect x="31" y="11" width="4" height="3" fill="#FFC864" opacity="0.5"/>
+            <rect x="1" y="16" width="4" height="3" fill="#FFC864" opacity="0"/><rect x="7" y="16" width="4" height="3" fill="#FFC864" opacity="0.6"/><rect x="13" y="16" width="4" height="3" fill="#FFC864" opacity="0"/><rect x="19" y="16" width="4" height="3" fill="#FFC864" opacity="0"/><rect x="25" y="16" width="4" height="3" fill="#FFC864" opacity="0.52"/><rect x="31" y="16" width="4" height="3" fill="#FFC864" opacity="0.35"/>
+            <rect x="1" y="21" width="4" height="3" fill="#FFC864" opacity="0.5"/><rect x="7" y="21" width="4" height="3" fill="#FFC864" opacity="0.38"/><rect x="13" y="21" width="4" height="3" fill="#FFC864" opacity="0"/><rect x="19" y="21" width="4" height="3" fill="#FFC864" opacity="0.62"/><rect x="25" y="21" width="4" height="3" fill="#FFC864" opacity="0"/><rect x="31" y="21" width="4" height="3" fill="#FFC864" opacity="0.44"/>
+            <rect x="1" y="26" width="4" height="3" fill="#FFC864" opacity="0"/><rect x="7" y="26" width="4" height="3" fill="#FFC864" opacity="0.5"/><rect x="13" y="26" width="4" height="3" fill="#FFC864" opacity="0.42"/><rect x="19" y="26" width="4" height="3" fill="#FFC864" opacity="0"/><rect x="25" y="26" width="4" height="3" fill="#FFC864" opacity="0.58"/><rect x="31" y="26" width="4" height="3" fill="#FFC864" opacity="0"/>
+          </pattern>
+          <!-- Window pattern B (offset) -->
+          <pattern id="wb" x="18" y="16" width="36" height="32" patternUnits="userSpaceOnUse">
+            <rect x="1" y="1" width="4" height="3" fill="#FFE096" opacity="0"/><rect x="7" y="1" width="4" height="3" fill="#FFE096" opacity="0.5"/><rect x="13" y="1" width="4" height="3" fill="#FFE096" opacity="0.35"/><rect x="19" y="1" width="4" height="3" fill="#FFE096" opacity="0"/><rect x="25" y="1" width="4" height="3" fill="#FFE096" opacity="0.45"/><rect x="31" y="1" width="4" height="3" fill="#FFE096" opacity="0.62"/>
+            <rect x="1" y="6" width="4" height="3" fill="#FFE096" opacity="0.55"/><rect x="7" y="6" width="4" height="3" fill="#FFE096" opacity="0"/><rect x="13" y="6" width="4" height="3" fill="#FFE096" opacity="0.4"/><rect x="19" y="6" width="4" height="3" fill="#FFE096" opacity="0.65"/><rect x="25" y="6" width="4" height="3" fill="#FFE096" opacity="0"/><rect x="31" y="6" width="4" height="3" fill="#FFE096" opacity="0.48"/>
+            <rect x="1" y="11" width="4" height="3" fill="#FFE096" opacity="0"/><rect x="7" y="11" width="4" height="3" fill="#FFE096" opacity="0.58"/><rect x="13" y="11" width="4" height="3" fill="#FFE096" opacity="0"/><rect x="19" y="11" width="4" height="3" fill="#FFE096" opacity="0.42"/><rect x="25" y="11" width="4" height="3" fill="#FFE096" opacity="0.52"/><rect x="31" y="11" width="4" height="3" fill="#FFE096" opacity="0"/>
+            <rect x="1" y="16" width="4" height="3" fill="#FFE096" opacity="0.62"/><rect x="7" y="16" width="4" height="3" fill="#FFE096" opacity="0"/><rect x="13" y="16" width="4" height="3" fill="#FFE096" opacity="0.45"/><rect x="19" y="16" width="4" height="3" fill="#FFE096" opacity="0"/><rect x="25" y="16" width="4" height="3" fill="#FFE096" opacity="0.6"/><rect x="31" y="16" width="4" height="3" fill="#FFE096" opacity="0.3"/>
+            <rect x="1" y="21" width="4" height="3" fill="#FFE096" opacity="0"/><rect x="7" y="21" width="4" height="3" fill="#FFE096" opacity="0.44"/><rect x="13" y="21" width="4" height="3" fill="#FFE096" opacity="0.35"/><rect x="19" y="21" width="4" height="3" fill="#FFE096" opacity="0.58"/><rect x="25" y="21" width="4" height="3" fill="#FFE096" opacity="0"/><rect x="31" y="21" width="4" height="3" fill="#FFE096" opacity="0.5"/>
+            <rect x="1" y="26" width="4" height="3" fill="#FFE096" opacity="0.4"/><rect x="7" y="26" width="4" height="3" fill="#FFE096" opacity="0"/><rect x="13" y="26" width="4" height="3" fill="#FFE096" opacity="0.55"/><rect x="19" y="26" width="4" height="3" fill="#FFE096" opacity="0.38"/><rect x="25" y="26" width="4" height="3" fill="#FFE096" opacity="0"/><rect x="31" y="26" width="4" height="3" fill="#FFE096" opacity="0.48"/>
+          </pattern>
+        </defs>
+
+        <!-- Horizon amber glow -->
+        <rect x="0" y="270" width="1440" height="230" fill="url(#hglow)"/>
+
+        <!-- LAYER A: Very distant buildings -->
+        <g fill="#0D1432">
+          <rect x="0" y="320" width="70" height="180"/><rect x="75" y="298" width="55" height="202"/><rect x="135" y="312" width="65" height="188"/><rect x="205" y="285" width="50" height="215"/><rect x="260" y="302" width="70" height="198"/><rect x="335" y="272" width="60" height="228"/><rect x="400" y="292" width="55" height="208"/><rect x="460" y="268" width="68" height="232"/><rect x="533" y="282" width="58" height="218"/><rect x="596" y="258" width="75" height="242"/><rect x="676" y="274" width="52" height="226"/><rect x="733" y="288" width="62" height="212"/><rect x="800" y="264" width="68" height="236"/><rect x="873" y="278" width="58" height="222"/><rect x="936" y="258" width="72" height="242"/><rect x="1013" y="272" width="52" height="228"/><rect x="1070" y="287" width="66" height="213"/><rect x="1141" y="263" width="58" height="237"/><rect x="1204" y="277" width="76" height="223"/><rect x="1285" y="268" width="52" height="232"/><rect x="1342" y="282" width="60" height="218"/><rect x="1407" y="272" width="33" height="228"/>
+        </g>
+
+        <!-- LAYER B: Background buildings -->
+        <g fill="#08091C">
+          <rect x="0" y="355" width="40" height="145"/><rect x="22" y="305" width="32" height="195"/><rect x="58" y="272" width="48" height="228"/><rect x="110" y="290" width="36" height="210"/><rect x="150" y="242" width="52" height="258"/><rect x="206" y="260" width="42" height="240"/>
+          <!-- Very tall WTC1-style tower -->
+          <rect x="178" y="110" width="28" height="390"/><rect x="208" y="172" width="22" height="328"/>
+          <rect x="252" y="228" width="62" height="272"/><rect x="318" y="252" width="46" height="248"/><rect x="368" y="218" width="64" height="282"/><rect x="436" y="240" width="50" height="260"/><rect x="490" y="208" width="56" height="292"/><rect x="550" y="228" width="46" height="272"/><rect x="600" y="198" width="62" height="302"/><rect x="665" y="218" width="52" height="282"/><rect x="722" y="192" width="58" height="308"/><rect x="784" y="208" width="68" height="292"/><rect x="855" y="228" width="46" height="272"/><rect x="905" y="242" width="54" height="258"/><rect x="963" y="218" width="62" height="282"/><rect x="1029" y="232" width="50" height="268"/><rect x="1082" y="208" width="62" height="292"/><rect x="1148" y="228" width="46" height="272"/><rect x="1198" y="212" width="68" height="288"/><rect x="1270" y="232" width="54" height="268"/><rect x="1328" y="218" width="46" height="282"/><rect x="1378" y="238" width="62" height="262"/>
+        </g>
+        <!-- Windows on Layer B -->
+        <rect x="58" y="272" width="48" height="228" fill="url(#wb)"/>
+        <rect x="252" y="228" width="62" height="272" fill="url(#wa)"/>
+        <rect x="368" y="218" width="64" height="282" fill="url(#wb)"/>
+        <rect x="600" y="198" width="62" height="302" fill="url(#wa)"/>
+        <rect x="722" y="192" width="58" height="308" fill="url(#wb)"/>
+        <rect x="963" y="218" width="62" height="282" fill="url(#wa)"/>
+        <rect x="1082" y="208" width="62" height="292" fill="url(#wb)"/>
+        <rect x="1198" y="212" width="68" height="288" fill="url(#wa)"/>
+
+        <!-- LAYER C: Main midground buildings -->
+        <g fill="#040710">
+          <rect x="0" y="375" width="35" height="125"/><rect x="38" y="325" width="30" height="175"/><rect x="72" y="285" width="44" height="215"/><rect x="120" y="265" width="36" height="235"/><rect x="160" y="235" width="50" height="265"/>
+          <rect x="445" y="245" width="42" height="255"/><rect x="492" y="215" width="52" height="285"/><rect x="548" y="235" width="44" height="265"/>
+          <!-- Empire State Building -->
+          <rect x="575" y="265" width="85" height="235"/>
+          <rect x="582" y="225" width="71" height="42"/>
+          <rect x="589" y="188" width="57" height="40"/>
+          <rect x="595" y="152" width="45" height="38"/>
+          <rect x="600" y="120" width="35" height="34"/>
+          <rect x="607" y="88"  width="21" height="34"/>
+          <rect x="612" y="52"  width="11" height="38"/>
+          <rect x="614" y="18"  width="7"  height="36"/>
+          <rect x="616" y="6"   width="3"  height="14"/>
+          <!-- Buildings around Empire State -->
+          <rect x="665" y="255" width="48" height="245"/><rect x="717" y="240" width="55" height="260"/>
+          <!-- Chrysler-inspired -->
+          <rect x="778" y="258" width="58" height="242"/>
+          <rect x="784" y="218" width="46" height="42"/>
+          <rect x="790" y="180" width="34" height="40"/>
+          <rect x="795" y="148" width="24" height="34"/>
+          <polygon points="807,148 800,180 814,180" fill="#040710"/>
+          <rect x="804" y="92"  width="6"  height="58"/>
+          <!-- Right cluster -->
+          <rect x="842" y="245" width="52" height="255"/><rect x="898" y="260" width="44" height="240"/><rect x="946" y="230" width="58" height="270"/><rect x="1008" y="250" width="48" height="250"/><rect x="1060" y="235" width="62" height="265"/><rect x="1126" y="255" width="48" height="245"/><rect x="1178" y="240" width="54" height="260"/><rect x="1236" y="258" width="58" height="242"/><rect x="1298" y="248" width="44" height="252"/><rect x="1346" y="235" width="48" height="265"/><rect x="1398" y="258" width="42" height="242"/>
+        </g>
+        <!-- Windows on Layer C -->
+        <rect x="575" y="265" width="85" height="235" fill="url(#wa)"/>
+        <rect x="582" y="225" width="71" height="42"  fill="url(#wa)"/>
+        <rect x="589" y="188" width="57" height="40"  fill="url(#wb)"/>
+        <rect x="778" y="258" width="58" height="242" fill="url(#wb)"/>
+        <rect x="946" y="230" width="58" height="270" fill="url(#wa)"/>
+        <rect x="1060" y="235" width="62" height="265" fill="url(#wb)"/>
+        <rect x="1178" y="240" width="54" height="260" fill="url(#wa)"/>
+        <rect x="1346" y="235" width="48" height="265" fill="url(#wb)"/>
+
+        <!-- LAYER D: Very dark foreground -->
+        <g fill="#020306">
+          <rect x="0" y="400" width="50" height="100"/><rect x="0" y="385" width="22" height="115"/><rect x="392" y="394" width="42" height="106"/><rect x="880" y="390" width="52" height="110"/><rect x="1090" y="396" width="40" height="104"/><rect x="1340" y="390" width="44" height="110"/><rect x="1405" y="400" width="35" height="100"/>
+        </g>
+
+        <!-- Ground -->
+        <rect x="0" y="458" width="1440" height="42" fill="#030508"/>
+      </svg>
+    </div>
+    <div class="hero-photo">
+      <video src="Executive_desk_to_202604222043.mp4" autoplay muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="hero-grid"></div>
+    <div class="hero-beam"></div>
+  </div>
+
+  <!-- Bloomberg panel right -->
+  <div class="hero-panel">
+    <div class="panel-hd">
+      <span class="panel-title">Como trabalho</span>
+      <span class="panel-live"><span class="live-dot"></span>PMEs · Brasil</span>
+    </div>
+    <div class="panel-bd">
+      <div class="panel-metrics">
+        <div class="metric"><div class="metric-label">Posicionamento</div><div class="metric-val gold text-sm">IA, automação e inteligência operacional</div><div class="metric-sub">comercial, operação e gestão no mesmo raciocínio</div></div>
+        <div class="metric"><div class="metric-label">Oferta de entrada</div><div class="metric-val text-sm">Diagnóstico + primeiro fluxo vivo</div><div class="metric-sub">captação, atendimento com IA ou automação comercial — o que drena mais energia hoje</div></div>
+        <div class="metric"><div class="metric-label">Profundidade</div><div class="metric-val text-sm">Agentes sob medida, integrações e painéis</div><div class="metric-sub">de WhatsApp a tesouraria, sempre com regra de negócio clara</div></div>
+        <div class="metric"><div class="metric-label">Entrega</div><div class="metric-val text-sm">Implantação em ciclos curtos</div><div class="metric-sub">mão na massa, sem promessa vazia de “big bang”</div></div>
+      </div>
+      <div class="mini-chart" aria-hidden="true">
+        <div class="chart-bar" style="height:35%"></div><div class="chart-bar med" style="height:50%"></div><div class="chart-bar" style="height:42%"></div><div class="chart-bar med" style="height:65%"></div><div class="chart-bar" style="height:55%"></div><div class="chart-bar hi" style="height:80%"></div><div class="chart-bar" style="height:68%"></div><div class="chart-bar med" style="height:72%"></div><div class="chart-bar hi" style="height:90%"></div><div class="chart-bar" style="height:75%"></div><div class="chart-bar hi" style="height:95%"></div><div class="chart-bar med" style="height:82%"></div>
+      </div>
+      <div class="panel-agents">
+        <div class="agent-row"><span class="agent-name">Comercial &amp; captação com IA</span><span class="agent-status">Canal</span></div>
+        <div class="agent-row"><span class="agent-name">Agentes e automações operacionais</span><span class="agent-status">Execução</span></div>
+        <div class="agent-row"><span class="agent-name">Dashboards e inteligência gerencial</span><span class="agent-status">Gestão</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">IA · Automação · Inteligência operacional</span></div>
+    <h1 class="hero-name"><em>Felipe</em><strong>Lopes.</strong></h1>
+    <div class="hero-role">Treasury Specialist <span>&amp;</span> IA Builder</div>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">Construo <strong>soluções de IA e automação</strong> para empresas que precisam alinhar <strong>comercial, operação e gestão</strong> — da captação ao fluxo interno e ao painel que sustenta decisão.</p>
+    <p class="hero-fronts">Captação e atendimento com IA · Agentes sob medida · Automações operacionais · Dashboards financeiros · Estrutura digital comercial</p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/5511934652211?text=Ol%C3%A1%20Felipe%2C%20vim%20pelo%20seu%20site%20e%20quero%20conversar%20sobre%20IA%2C%20automa%C3%A7%C3%A3o%20e%20intelig%C3%AAncia%20operacional%20para%20minha%20empresa." class="cta-gold" target="_blank" rel="noopener noreferrer">Conversar no WhatsApp</a>
+      <a href="#solucoes" class="cta-ghost">Ver mapa de soluções</a>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="hero-stat"><div class="stat-n">5+</div><div class="stat-l">Anos em Treasury</div></div>
+    <div class="hero-stat"><div class="stat-n">3</div><div class="stat-l">Frentes de Solução</div></div>
+    <div class="hero-stat"><div class="stat-n">∞</div><div class="stat-l">Escalabilidade</div></div>
+    <div class="hero-stat"><div class="stat-n">24h</div><div class="stat-l">Agentes Ativos</div></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="mq-item"><span class="mq-sep"></span>Inteligência operacional</div>
+    <div class="mq-item"><span class="mq-sep"></span>Agentes de IA sob medida</div>
+    <div class="mq-item"><span class="mq-sep"></span>Automações comerciais e internas</div>
+    <div class="mq-item"><span class="mq-sep"></span>Dashboards financeiros</div>
+    <div class="mq-item"><span class="mq-sep"></span>Captação e atendimento com IA</div>
+    <div class="mq-item"><span class="mq-sep"></span>Estrutura digital comercial</div>
+    <div class="mq-item"><span class="mq-sep"></span>Integrações n8n · APIs</div>
+    <div class="mq-item"><span class="mq-sep"></span>PMEs · clínicas · serviços</div>
+    <div class="mq-item"><span class="mq-sep"></span>Implantação em ciclos</div>
+    <div class="mq-item"><span class="mq-sep"></span>Inteligência operacional</div>
+    <div class="mq-item"><span class="mq-sep"></span>Agentes de IA sob medida</div>
+    <div class="mq-item"><span class="mq-sep"></span>Automações comerciais e internas</div>
+    <div class="mq-item"><span class="mq-sep"></span>Dashboards financeiros</div>
+    <div class="mq-item"><span class="mq-sep"></span>Captação e atendimento com IA</div>
+    <div class="mq-item"><span class="mq-sep"></span>Estrutura digital comercial</div>
+    <div class="mq-item"><span class="mq-sep"></span>Integrações n8n · APIs</div>
+    <div class="mq-item"><span class="mq-sep"></span>PMEs · clínicas · serviços</div>
+    <div class="mq-item"><span class="mq-sep"></span>Implantação em ciclos</div>
+  </div>
+</div>
+
+<!-- SOLUÇÕES -->
+<section id="solucoes">
+  <div class="sol-header">
+    <div><div class="sec-label reveal">01 · Soluções</div><h2 class="sec-title reveal d1">Comercial, operação <em>e gestão com IA</em></h2></div>
+    <p class="sol-desc reveal d2"><strong>1. Posicionamento:</strong> atuo na interseção de <strong>IA, automação e inteligência operacional</strong> — para o que acontece na rua (comercial), no backoffice (operação) e na mesa de decisão (gestão).<br><br><strong>2. Oferta de entrada:</strong> começamos por um <strong>diagnóstico objetivo</strong> e um <strong>primeiro fluxo implementável</strong> — muitas vezes captação ou atendimento com IA, automações comerciais ou outro gargalo claro que drena tempo hoje.<br><br><strong>3. Soluções complementares:</strong> a partir do que faz sentido, evoluímos para <strong>agentes sob medida, automações internas, dashboards financeiros e estrutura digital comercial</strong> — sempre com escopo e prioridade explícitos.</p>
+  </div>
+  <div class="sol-grid sol-grid--five reveal">
+    <div class="sol-card" data-num="01">
+      <div class="sol-num">Entrada</div>
+      <svg class="sol-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <h3 class="sol-name">Captação e atendimento com IA</h3>
+      <p class="sol-desc-card"><strong>Problema:</strong> lead entra e se perde entre WhatsApp, inbox e planilha.<br><strong>Solução:</strong> primeira resposta, qualificação e registro com regras comerciais claras (incluindo WhatsApp quando é o canal principal).<br><strong>Resultado:</strong> conversa organizada e handoff com contexto para o time humano.</p>
+      <div class="sol-tags"><span class="stag">WhatsApp API</span><span class="stag">LLM</span><span class="stag">CRM</span><span class="stag">n8n</span></div>
+    </div>
+    <div class="sol-card" data-num="02">
+      <div class="sol-num">Núcleo</div>
+      <svg class="sol-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>
+      <h3 class="sol-name">Agentes de IA sob medida</h3>
+      <p class="sol-desc-card"><strong>Problema:</strong> tarefas repetitivas que exigem julgamento leve, mas tomam horas da equipe.<br><strong>Solução:</strong> agentes com políticas da empresa, integrações e trilhas de exceção para humano.<br><strong>Resultado:</strong> escala sem perder o padrão de qualidade nem o controle.</p>
+      <div class="sol-tags"><span class="stag">LLM</span><span class="stag">RAG</span><span class="stag">Python</span><span class="stag">APIs</span></div>
+    </div>
+    <div class="sol-card" data-num="03">
+      <div class="sol-num">Operação</div>
+      <svg class="sol-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <h3 class="sol-name">Automações operacionais</h3>
+      <p class="sol-desc-card"><strong>Problema:</strong> dados e pedidos circulam em e-mail, PDF e retrabalho entre áreas.<br><strong>Solução:</strong> fluxos n8n e integrações que conectam sistemas, disparam alertas e fecham o ciclo.<br><strong>Resultado:</strong> operação mais previsível e auditável, com menos erro manual.</p>
+      <div class="sol-tags"><span class="stag">n8n</span><span class="stag">Webhooks</span><span class="stag">ERP</span><span class="stag">Planilhas</span></div>
+    </div>
+    <div class="sol-card" data-num="04">
+      <div class="sol-num">Gestão</div>
+      <svg class="sol-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      <h3 class="sol-name">Dashboards e inteligência gerencial</h3>
+      <p class="sol-desc-card"><strong>Problema:</strong> decisão baseada em versões desatualizadas de planilha ou print.<br><strong>Solução:</strong> painéis com dados confiáveis, alertas e visão de caixa, risco ou KPIs que importam ao negócio.<br><strong>Resultado:</strong> gestão com o mesmo rigor que se espera de tesouraria — acessível à PME.</p>
+      <div class="sol-tags"><span class="stag">Streamlit</span><span class="stag">Python</span><span class="stag">SQL</span><span class="stag">APIs</span></div>
+    </div>
+    <div class="sol-card" data-num="05">
+      <div class="sol-num">Presença</div>
+      <svg class="sol-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      <h3 class="sol-name">Estrutura digital comercial</h3>
+      <p class="sol-desc-card"><strong>Problema:</strong> site ou landing que não conversa com o processo comercial real.<br><strong>Solução:</strong> páginas com narrativa, prova e jornada até o contato — alinhadas ao discurso da equipe.<br><strong>Resultado:</strong> visita virando conversa com intenção, integrada ao restante do ecossistema.</p>
+      <div class="sol-tags"><span class="stag">Landing</span><span class="stag">SEO</span><span class="stag">Copy</span><span class="stag">Conversão</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="port-inner">
+    <div class="port-header">
+      <div><div class="sec-label reveal">02 · Portfolio</div><h2 class="sec-title reveal d1">Casos que mostram <em>como vende</em></h2></div>
+      <a href="#contato" class="cta-ghost reveal d2">Próximo passo →</a>
+    </div>
+    <div class="port-tabs reveal">
+      <button class="port-tab active" onclick="filterPort('todos',this)">Todos</button>
+      <button class="port-tab" onclick="filterPort('agentes',this)">Agentes de IA</button>
+      <button class="port-tab" onclick="filterPort('dashboard',this)">Dashboards</button>
+      <button class="port-tab" onclick="filterPort('automacao',this)">Automações</button>
+    </div>
+    <div class="port-grid" id="portGrid">
+
+      <!-- Card 1 wide: Treasury Dashboard -->
+      <div class="port-card wide reveal" data-cat="dashboard">
+        <div class="port-visual">
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,#080f18,#05070a);"></div>
+          <div class="dash-mockup">
+            <div class="dm-row">
+              <div class="dm-kpi"><div class="dm-label">Caixa Total</div><div class="dm-val">R$2.1M</div></div>
+              <div class="dm-kpi"><div class="dm-label">Retorno Mês</div><div class="dm-val">+2.3%</div></div>
+              <div class="dm-kpi"><div class="dm-label">Fundos Ativos</div><div class="dm-val w">12</div></div>
+              <div class="dm-kpi"><div class="dm-label">VaR 1d</div><div class="dm-val w">0.8%</div></div>
+            </div>
+            <div class="dm-row" style="flex:1">
+              <div class="dm-bars" style="flex:3">
+                <div class="dm-bar" style="height:35%"></div><div class="dm-bar" style="height:55%"></div><div class="dm-bar g" style="height:75%"></div><div class="dm-bar" style="height:50%"></div><div class="dm-bar g" style="height:85%"></div><div class="dm-bar" style="height:62%"></div><div class="dm-bar" style="height:70%"></div><div class="dm-bar g" style="height:90%"></div><div class="dm-bar" style="height:60%"></div><div class="dm-bar" style="height:78%"></div>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+                <div class="dm-kpi" style="flex:1"><div class="dm-label">Renda Fixa</div><div class="dm-val" style="font-size:15px">62%</div></div>
+                <div class="dm-kpi" style="flex:1"><div class="dm-label">Liquidez D0</div><div class="dm-val w" style="font-size:15px">38%</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="port-info">
+          <div class="port-meta"><span class="port-type">Dashboard Financeiro</span><span class="port-badge live">Em Produção</span></div>
+          <h3 class="port-name">Sistema de Treasury — Gestão de Fundos</h3>
+          <p class="port-desc">Painel para o time enxergar caixa, posições e risco em um só lugar — menos planilha manual, mais decisão com dados atualizados. Ideal quando a operação financeira não pode depender de e-mail e print.</p>
+          <div class="port-tags"><span class="stag">Python</span><span class="stag">Streamlit</span><span class="stag">SQLite</span><span class="stag">Selenium</span><span class="stag">ANBIMA API</span></div>
+        </div>
+      </div>
+
+      <!-- Card 2: WhatsApp Agent -->
+      <div class="port-card reveal d1" data-cat="agentes">
+        <div class="port-visual">
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,#080f14,#05070a);"></div>
+          <div class="agent-mockup">
+            <div class="ag-msg"><div class="ag-av user">CLI</div><div class="ag-bub user">Preciso de equipamentos para restaurante. Tem forno combinado?</div></div>
+            <div class="ag-msg right"><div class="ag-av bot">IA</div><div class="ag-bub bot">Olá! Sim, trabalhamos com as melhores marcas. Para qual capacidade? Quantas refeições por turno?</div></div>
+            <div class="ag-msg"><div class="ag-av user">CLI</div><div class="ag-bub user">Umas 200 refeições por turno.</div></div>
+            <div class="ag-msg right"><div class="ag-av bot">IA</div><div class="ag-typing"><div class="ag-dot"></div><div class="ag-dot"></div><div class="ag-dot"></div></div></div>
+          </div>
+        </div>
+        <div class="port-info">
+          <div class="port-meta"><span class="port-type">Agente de IA · WhatsApp</span><span class="port-badge dev">Em Desenvolvimento</span></div>
+          <h3 class="port-name">Agente Comercial — Stellare Kitchens</h3>
+          <p class="port-desc">Responde rápido no WhatsApp, entende necessidade e puxa dados certos antes de passar para um humano — menos lead esfriando, mais conversa com intenção de compra.</p>
+          <div class="port-tags"><span class="stag">WhatsApp API</span><span class="stag">n8n</span><span class="stag">Claude API</span><span class="stag">CRM</span></div>
+        </div>
+      </div>
+
+      <!-- Card 3: GCB Dashboard -->
+      <div class="port-card reveal d2" data-cat="dashboard">
+        <div class="port-visual">
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,#0a1008,#05070a);"></div>
+          <div class="dash-mockup">
+            <div class="dm-row">
+              <div class="dm-kpi"><div class="dm-label">Saldo Conta</div><div class="dm-val">R$847k</div></div>
+              <div class="dm-kpi"><div class="dm-label">Rendimento</div><div class="dm-val g">+R$14k</div></div>
+            </div>
+            <div class="dm-row" style="flex:1">
+              <div class="dm-bars">
+                <div class="dm-bar" style="height:40%"></div><div class="dm-bar" style="height:65%"></div><div class="dm-bar g" style="height:90%"></div><div class="dm-bar" style="height:50%"></div><div class="dm-bar g" style="height:80%"></div><div class="dm-bar" style="height:70%"></div><div class="dm-bar g" style="height:95%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="port-info">
+          <div class="port-meta"><span class="port-type">Dashboard · Dark Premium</span><span class="port-badge live">Em Produção</span></div>
+          <h3 class="port-name">Painel GCB — Integração Starkbank</h3>
+          <p class="port-desc">Extrato e saldo sempre atualizados para decisões de tesouraria — menos ida e volta com banco, mais clareza para quem manda no caixa.</p>
+          <div class="port-tags"><span class="stag">Streamlit</span><span class="stag">Starkbank API</span><span class="stag">Dark UI</span></div>
+        </div>
+      </div>
+
+      <!-- Card 4: Pipeline Agent -->
+      <div class="port-card reveal d1" data-cat="agentes automacao">
+        <div class="port-visual">
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,#080c18,#05070a);"></div>
+          <div class="pipe-mockup">
+            <div class="pipe-stage active"><span class="pipe-sname">Captação (WhatsApp)</span><div class="pipe-bar"><div class="pipe-fill" style="width:95%"></div></div><span class="pipe-count">Entrada</span></div>
+            <div class="pipe-stage active"><span class="pipe-sname">Qualificação (Agente IA)</span><div class="pipe-bar"><div class="pipe-fill" style="width:78%"></div></div><span class="pipe-count">Filtro</span></div>
+            <div class="pipe-stage active"><span class="pipe-sname">Agendamento (Automático)</span><div class="pipe-bar"><div class="pipe-fill" style="width:55%"></div></div><span class="pipe-count">Ritmo</span></div>
+            <div class="pipe-stage"><span class="pipe-sname">Reunião (Humano)</span><div class="pipe-bar"><div class="pipe-fill" style="width:30%"></div></div><span class="pipe-count">Fechamento</span></div>
+          </div>
+        </div>
+        <div class="port-info">
+          <div class="port-meta"><span class="port-type">Agente IA · Pipeline Comercial</span><span class="port-badge live">Em Produção</span></div>
+          <h3 class="port-name">Pipeline Comercial Automatizado</h3>
+          <p class="port-desc">Do primeiro “oi” no WhatsApp até o agendamento com critério — o time humano entra quando já há contexto, sem perder tempo com curioso.</p>
+          <div class="port-tags"><span class="stag">n8n</span><span class="stag">Claude API</span><span class="stag">CRM</span><span class="stag">Cal.com</span></div>
+        </div>
+      </div>
+
+      <!-- Card 5: Agente CFO -->
+      <div class="port-card reveal d2" data-cat="agentes">
+        <div class="port-visual">
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,#0f0c08,#05070a);"></div>
+          <div class="agent-mockup">
+            <div class="ag-msg"><div class="ag-av user">CFO</div><div class="ag-bub user">Como está nossa posição de caixa para a próxima semana?</div></div>
+            <div class="ag-msg right"><div class="ag-av bot">IA</div><div class="ag-bub bot">Posição atual: R$2.1M. Prevejo entrada de R$340k na 4ª. Saídas fixas: R$180k. Saldo projetado: R$2.26M ↑</div></div>
+            <div class="ag-msg"><div class="ag-av user">CFO</div><div class="ag-bub user">Gera o relatório para o board.</div></div>
+            <div class="ag-msg right"><div class="ag-av bot">IA</div><div class="ag-bub bot">Relatório gerado e enviado por email. PDF + Excel anexados ✓</div></div>
+          </div>
+        </div>
+        <div class="port-info">
+          <div class="port-meta"><span class="port-type">Agente de IA · Financeiro</span><span class="port-badge dev">Em Desenvolvimento</span></div>
+          <h3 class="port-name">Agente CFO — Inteligência Financeira</h3>
+          <p class="port-desc">Gestor pergunta em linguagem natural e recebe posição, alertas e rascunho de relatório — menos dependência de analista para resposta rápida.</p>
+          <div class="port-tags"><span class="stag">Claude API</span><span class="stag">Python</span><span class="stag">RAG</span><span class="stag">Streamlit</span></div>
+        </div>
+      </div>
+
+      <!-- Card 6: n8n Automation -->
+      <div class="port-card reveal d3" data-cat="automacao">
+        <div class="port-visual">
+          <div style="position:absolute;inset:0;background:linear-gradient(135deg,#08100a,#05070a);"></div>
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;">
+            <svg width="100%" height="100%" viewBox="0 0 320 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="55" width="58" height="38" rx="2" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+              <text x="39" y="71" text-anchor="middle" font-family="Barlow Condensed" font-size="8" fill="#C9A84C" letter-spacing="1">TRIGGER</text>
+              <text x="39" y="83" text-anchor="middle" font-family="Barlow Condensed" font-size="7" fill="#6E7A90">WhatsApp</text>
+              <rect x="98" y="55" width="58" height="38" rx="2" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.35)" stroke-width="1"/>
+              <text x="127" y="71" text-anchor="middle" font-family="Barlow Condensed" font-size="8" fill="#C9A84C" letter-spacing="1">AGENTE</text>
+              <text x="127" y="83" text-anchor="middle" font-family="Barlow Condensed" font-size="7" fill="#6E7A90">Claude IA</text>
+              <rect x="186" y="30" width="52" height="33" rx="2" fill="rgba(201,168,76,0.05)" stroke="rgba(201,168,76,0.18)" stroke-width="1"/>
+              <text x="212" y="45" text-anchor="middle" font-family="Barlow Condensed" font-size="7" fill="#C9A84C" letter-spacing="1">CRM</text>
+              <text x="212" y="57" text-anchor="middle" font-family="Barlow Condensed" font-size="6" fill="#6E7A90">HubSpot</text>
+              <rect x="186" y="85" width="52" height="33" rx="2" fill="rgba(201,168,76,0.05)" stroke="rgba(201,168,76,0.18)" stroke-width="1"/>
+              <text x="212" y="100" text-anchor="middle" font-family="Barlow Condensed" font-size="7" fill="#C9A84C" letter-spacing="1">EMAIL</text>
+              <text x="212" y="112" text-anchor="middle" font-family="Barlow Condensed" font-size="6" fill="#6E7A90">Follow-up</text>
+              <rect x="262" y="55" width="46" height="38" rx="2" fill="rgba(46,204,113,0.08)" stroke="rgba(46,204,113,0.25)" stroke-width="1"/>
+              <text x="285" y="71" text-anchor="middle" font-family="Barlow Condensed" font-size="7" fill="#2ECC71" letter-spacing="1">LEAD</text>
+              <text x="285" y="83" text-anchor="middle" font-family="Barlow Condensed" font-size="6" fill="#6E7A90">Qualificado</text>
+              <line x1="68" y1="74" x2="98" y2="74" stroke="rgba(201,168,76,0.4)" stroke-width="1" marker-end="url(#arr)"/>
+              <line x1="156" y1="66" x2="186" y2="50" stroke="rgba(201,168,76,0.3)" stroke-width="1" marker-end="url(#arr)"/>
+              <line x1="156" y1="82" x2="186" y2="96" stroke="rgba(201,168,76,0.3)" stroke-width="1" marker-end="url(#arr)"/>
+              <line x1="238" y1="47" x2="262" y2="63" stroke="rgba(201,168,76,0.3)" stroke-width="1" marker-end="url(#arr)"/>
+              <line x1="238" y1="102" x2="262" y2="86" stroke="rgba(201,168,76,0.3)" stroke-width="1" marker-end="url(#arr)"/>
+              <defs><marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="rgba(201,168,76,0.5)"/></marker></defs>
+              <circle cx="39" cy="46" r="3" fill="#2ECC71" opacity="0.8"><animate attributeName="opacity" values="0.8;0.2;0.8" dur="2s" repeatCount="indefinite"/></circle>
+              <circle cx="127" cy="46" r="3" fill="#2ECC71" opacity="0.8"><animate attributeName="opacity" values="0.8;0.2;0.8" dur="1.5s" repeatCount="indefinite"/></circle>
+            </svg>
+          </div>
+        </div>
+        <div class="port-info">
+          <div class="port-meta"><span class="port-type">Automação · n8n</span><span class="port-badge live">Em Produção</span></div>
+          <h3 class="port-name">Fluxo Comercial Automatizado — n8n</h3>
+          <p class="port-desc">Lead entra, é tratado com regra comercial, CRM atualiza e follow-up dispara — a equipe olha excessão, não repete clique em cinco sistemas.</p>
+          <div class="port-tags"><span class="stag">n8n</span><span class="stag">WhatsApp</span><span class="stag">HubSpot</span><span class="stag">Claude</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo">
+  <div class="proc-inner">
+    <div class="sec-label reveal">03 · Processo</div>
+    <h2 class="sec-title reveal d1">Simples de comprar,<br><em>rigoroso na entrega</em></h2>
+    <div class="proc-steps reveal d2">
+      <div class="proc-step"><div class="proc-n">01</div><div class="proc-title">Diagnóstico</div><p class="proc-desc">Conversa objetiva: de onde vêm os leads, onde o WhatsApp sangra, o que já existe de CRM ou planilha — e o que é prioridade número um.</p></div>
+      <div class="proc-step"><div class="proc-n">02</div><div class="proc-title">Desenho da solução</div><p class="proc-desc">Fluxo comercial em tela: mensagens, critérios de qualificação, handoff para humano, integrações. Você aprova antes de qualquer construção grande.</p></div>
+      <div class="proc-step"><div class="proc-n">03</div><div class="proc-title">Implantação</div><p class="proc-desc">Coloco o fluxo no ar em ciclos curtos, com teste real e ajuste fino de tom — sem sumir atrás de “fase dois” indefinida.</p></div>
+      <div class="proc-step"><div class="proc-n">04</div><div class="proc-title">Otimização</div><p class="proc-desc">Medimos conversa, refinamos perguntas, reduzimos atrito. Quando fizer sentido, estendemos para site, operação ou painéis.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre-inner">
+    <div class="sobre-visual reveal">
+      <div class="sobre-card">
+        <div class="sobre-photo-top">
+          <img src="Felipe_IA.png" alt="Felipe Lopes — Treasury Specialist e IA Builder">
+          <div class="sobre-photo-badge">
+            <span class="sobre-photo-badge-dot"></span>
+            <span class="sobre-photo-badge-text">Perfil profissional</span>
+          </div>
+        </div>
+        <div class="sobre-top">
+          <div>
+            <div class="sobre-name">Felipe Lopes</div>
+            <div class="sobre-role-tag">IA comercial · Automação · Visão de negócio</div>
+            <div class="sobre-loc">São Paulo, SP · Brasil</div>
+          </div>
+        </div>
+        <div class="sobre-skills">
+          <div class="sk-row"><div class="sk-top"><span class="sk-name">Atendimento comercial &amp; WhatsApp</span><span class="sk-pct">Núcleo</span></div><div class="sk-bar"><div class="sk-fill" style="width:100%"></div></div></div>
+          <div class="sk-row"><div class="sk-top"><span class="sk-name">Operação, dados &amp; finanças</span><span class="sk-pct">Forte</span></div><div class="sk-bar"><div class="sk-fill" style="width:88%"></div></div></div>
+          <div class="sk-row"><div class="sk-top"><span class="sk-name">Automação &amp; integrações</span><span class="sk-pct">Avançado</span></div><div class="sk-bar"><div class="sk-fill" style="width:82%"></div></div></div>
+          <div class="sk-row"><div class="sk-top"><span class="sk-name">Agentes &amp; LLMs sob regra de negócio</span><span class="sk-pct">Avançado</span></div><div class="sk-bar"><div class="sk-fill" style="width:80%"></div></div></div>
+        </div>
+        <div class="sobre-badges"><span class="sbadge">Mercado Bitcoin</span><span class="sbadge">Stellare Kitchens</span><span class="sbadge">Crypto Risk</span><span class="sbadge">Liquidez</span></div>
+      </div>
+      <div class="sobre-float">
+        <svg class="sf-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div><div class="sf-label">Experiência</div><div class="sf-val">Mercado Bitcoin</div></div>
+      </div>
+    </div>
+    <div class="sobre-text">
+      <div class="sec-label reveal">04 · Sobre</div>
+      <h2 class="sobre-headline reveal d1">Operador estratégico:<br><em>negócio, automação e execução</em></h2>
+      <p class="sobre-body reveal d2">Sou Felipe Lopes. Formação sólida em <strong>tesouraria, risco e operação financeira</strong> — onde erro custa caro e processo precisa ser confiável. Levo esse rigor para <strong>comercial, operação e gestão</strong>: agentes, automações, painéis e captação com IA que a equipe usa no dia a dia, não slide de consultoria.</p>
+      <p class="sobre-body reveal d2">Não sou agência genérica nem “só o técnico”. Desenho a conversa comercial, implemento com IA e integrações, e fecho o ciclo com <strong>métricas de conversa e operação</strong> que fazem sentido para o dono do negócio.</p>
+      <div class="sobre-diffs reveal d3">
+        <div class="diff"><svg class="diff-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><div><div class="diff-title">Disciplina de quem veio do mercado</div><div class="diff-desc">Priorizo o que move receita e reduz caos — sem empilhar ferramenta por ego de engenheiro.</div></div></div>
+        <div class="diff"><svg class="diff-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><div class="diff-title">Implementação boutique, prazo realista</div><div class="diff-desc">Ciclos curtos, demonstração cedo, ajuste fino com quem atende cliente de verdade.</div></div></div>
+        <div class="diff"><svg class="diff-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><div><div class="diff-title">Linguagem de PME brasileira</div><div class="diff-desc">Clínicas, escritórios, comércio e serviço — onde atendimento rápido e organização comercial decidem o mês.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contato">
+  <div class="cta-in">
+    <div class="cta-super reveal">05 · Contato</div>
+    <h2 class="cta-headline reveal d1">Me conta o desafio.<em>Em 30 min, mostro onde a IA resolve.</em></h2>
+    <p class="cta-sub reveal d2">Uma conversa de diagnóstico — direta, sem slide longo. Você sai com leitura do gargalo em <strong>comercial, operação ou gestão</strong>, uma hipótese de primeiro fluxo (captação, agente, automação ou painel) e próximo passo claro. Se fizer sentido, seguimos para demonstração enxuta no seu contexto.</p>
+    <div class="cta-btns reveal d3">
+      <a href="https://wa.me/5511934652211?text=Ol%C3%A1%20Felipe%2C%20vim%20pelo%20seu%20site%20e%20quero%20conversar%20sobre%20IA%2C%20automa%C3%A7%C3%A3o%20e%20intelig%C3%AAncia%20operacional%20para%20minha%20empresa." class="btn-g" target="_blank" rel="noopener noreferrer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chamar no WhatsApp
+      </a>
+    </div>
+    <div class="cta-contacts reveal d4">
+      <div class="cc"><div class="cc-l">WhatsApp</div><div class="cc-v"><a href="https://wa.me/5511934652211?text=Ol%C3%A1%20Felipe%2C%20vim%20pelo%20seu%20site%20e%20quero%20conversar%20sobre%20IA%2C%20automa%C3%A7%C3%A3o%20e%20intelig%C3%AAncia%20operacional%20para%20minha%20empresa." target="_blank" rel="noopener noreferrer">+55 (11) 93465-2211</a></div></div>
+      <div class="cc"><div class="cc-l">LinkedIn</div><div class="cc-v"><a href="https://www.linkedin.com/in/felipemonteirolopes/" target="_blank" rel="noopener noreferrer">/in/felipemonteirolopes</a></div></div>
+      <div class="cc"><div class="cc-l">Base</div><div class="cc-v">São Paulo, SP</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-copy">© 2026 <span>Felipe Lopes</span> · IA, automação e inteligência operacional para empresas</div>
+  <div class="foot-links"><a href="#solucoes">Soluções</a><a href="#portfolio">Portfolio</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></div>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),ring=document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a, button, .sol-card, .port-card, .diff').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(2.5)';ring.style.width='48px';ring.style.height='48px';ring.style.borderColor='rgba(201,168,76,.5)';});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';ring.style.width='32px';ring.style.height='32px';ring.style.borderColor='rgba(201,168,76,.35)';});
+});
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+function filterPort(cat,btn){
+  document.querySelectorAll('.port-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.port-card').forEach(card=>{
+    const cats=card.dataset.cat||'todos';
+    card.style.display=(cat==='todos'||cats.includes(cat))?'':'none';
+  });
+}
+</script>
+</body>
+</html>
